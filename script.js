@@ -1,27 +1,30 @@
-// Envelope Opening Animation Sequence
+// Midnight Seal Opening Sequence
 document.addEventListener("DOMContentLoaded", () => {
   document.body.classList.add("scrapbook-locked");
-  
+
   const openEnvBtn = document.getElementById("open-envelope-btn");
   const envWrapper = document.getElementById("envelope-wrapper");
   const enterBtn = document.getElementById("enter-scrapbook-btn");
 
   if (openEnvBtn && envWrapper) {
     openEnvBtn.addEventListener("click", () => {
-      // Step 1: Untie twine
+      if (envWrapper.classList.contains("untying")) return;
+
+      // Step 1: Break the 2027 wax seal & part gold ribbon
       envWrapper.classList.add("untying");
 
-      // Step 2: Open flaps after 800ms
+      // Step 2: Open midnight flaps after 750ms
       setTimeout(() => {
         envWrapper.classList.add("opening");
-      }, 800);
+      }, 750);
 
-      // Step 3: Slide letter up & unlock scrolling after 1600ms
+      // Step 3: Slide keepsake letter up, unlock scroll & burst gold sparkles
       setTimeout(() => {
         envWrapper.classList.add("revealed");
         document.body.classList.remove("scrapbook-locked");
         document.body.classList.add("scrapbook-unlocked");
-      }, 1600);
+        launchConfetti(24);
+      }, 1500);
     });
   }
 
@@ -48,9 +51,7 @@ document.querySelectorAll("[data-image]").forEach((image) => {
   image.alt = image.closest("figure")?.querySelector("figcaption")?.textContent || "";
 });
 
-
-
-// Appreciation cards
+// Appreciation flip cards
 const appreciationCards = document.querySelector("[data-appreciation-cards]");
 if (appreciationCards) {
   appreciationCards.innerHTML = (content.appreciationCards || [])
@@ -80,7 +81,7 @@ if (appreciationCards) {
   });
 }
 
-// Funny sticky notes
+// Chaos Board sticky notes
 const funnyNotes = document.querySelector("[data-funny-notes]");
 if (funnyNotes) {
   funnyNotes.innerHTML = (content.funnyNotes || [])
@@ -88,7 +89,7 @@ if (funnyNotes) {
     .join("");
 }
 
-// Future predictions
+// 2027 Promises & Predictions
 const futureItems = document.querySelector("[data-future-items]");
 if (futureItems) {
   futureItems.innerHTML = (content.futureItems || [])
@@ -103,8 +104,7 @@ if (futureItems) {
     .join("");
 }
 
-
-// Floating Retro CD Player Button Controller
+// Floating Retro CD Player Button Controller (Frangipani)
 const cdPlayerWidget = document.getElementById("cd-player-widget");
 const cdButton = document.getElementById("cd-button");
 const bgMusic = document.getElementById("bg-music");
@@ -122,17 +122,15 @@ function startFloatingNotes() {
     const note = document.createElement("div");
     note.className = "note";
     note.textContent = notes[Math.floor(Math.random() * notes.length)];
-    
-    // Random offset X between -30 and 30
+
     const x = Math.floor(Math.random() * 60) - 30;
-    // Random rotation angle between -45 and 45
     const r = Math.floor(Math.random() * 90) - 45;
-    
+
     note.style.setProperty("--x", x);
     note.style.setProperty("--r", r);
     note.style.left = "calc(50% - 10px)";
     note.style.bottom = "80px";
-    
+
     cdPlayerWidget.appendChild(note);
     setTimeout(() => note.remove(), 2000);
   }, 600);
@@ -181,7 +179,6 @@ if (cdButton && bgMusic) {
   bgMusic.addEventListener("error", showMissingAudioState, true);
 }
 
-
 // Polaroid Click-to-Zoom Handler
 const zoomModal = document.getElementById("zoom-modal");
 const zoomImg = zoomModal?.querySelector(".zoom-img");
@@ -207,20 +204,18 @@ if (zoomModal) {
   });
 }
 
-// Register zoom events on all polaroids
 function registerPolaroidZoom() {
-  document.querySelectorAll(".photo-card img, .polaroid-large img, .mini-photo img, .final-photo-frame img").forEach((img) => {
-    img.addEventListener("click", () => {
-      const figure = img.closest("figure") || img.closest(".final-photo-frame");
-      const caption = figure?.querySelector("figcaption")?.textContent || 
-                      img.closest(".timeline-item")?.querySelector("h3")?.textContent || 
-                      "Memory Photo";
-      openZoom(img.src, caption);
+  document
+    .querySelectorAll(".photo-card img, .polaroid-large img, .final-photo-frame img")
+    .forEach((img) => {
+      img.addEventListener("click", () => {
+        const figure = img.closest("figure") || img.closest(".final-photo-frame");
+        const caption = figure?.querySelector("figcaption")?.textContent || "2026 Memory";
+        openZoom(img.src, caption);
+      });
     });
-  });
 }
 registerPolaroidZoom();
-
 
 // Page visibility observer
 const observer = new IntersectionObserver(
@@ -229,26 +224,34 @@ const observer = new IntersectionObserver(
       if (entry.isIntersecting) entry.target.classList.add("is-visible");
     });
   },
-  { threshold: 0.18 }
+  { threshold: 0.16 }
 );
 
 document.querySelectorAll(".page").forEach((page) => observer.observe(page));
 
+// Final "Seal Our 2027 Pact" & Sparkler Confetti Handler
+const pactButton = document.getElementById("pact-button");
+const pactBadge = document.getElementById("pact-badge");
+const finalPage = document.getElementById("final");
 
+pactButton?.addEventListener("click", () => {
+  pactButton.disabled = true;
+  launchConfetti(54);
 
-// Final Confetti click handler
-document.querySelector("[data-confetti]")?.addEventListener("click", (event) => {
-  const button = event.currentTarget;
-  button.disabled = true;
-  launchConfetti();
+  if (finalPage && !finalPage.classList.contains("pact-sealed")) {
+    finalPage.classList.add("pact-sealed");
+    pactBadge?.classList.add("is-visible");
+    pactButton.textContent = "✨ Celebrate 2027 Again";
+  }
+
   window.setTimeout(() => {
-    button.disabled = false;
-  }, 1200);
+    pactButton.disabled = false;
+  }, 1100);
 });
 
-function launchConfetti() {
-  const colors = ["#e94f64", "#f4b942", "#3a7ca5", "#5fb49c", "#7d5fff"];
-  for (let index = 0; index < 42; index += 1) {
+function launchConfetti(count = 48) {
+  const colors = ["#e6b85c", "#f7e7ce", "#d97757", "#64b6ac", "#f4d35e", "#ffffff"];
+  for (let index = 0; index < count; index += 1) {
     const piece = document.createElement("span");
     piece.className = "confetti-piece";
     piece.style.left = `${Math.random() * 100}%`;
@@ -256,6 +259,6 @@ function launchConfetti() {
     piece.style.animationDelay = `${Math.random() * 0.25}s`;
     piece.style.transform = `rotate(${Math.random() * 160}deg)`;
     document.body.appendChild(piece);
-    window.setTimeout(() => piece.remove(), 1900);
+    window.setTimeout(() => piece.remove(), 2100);
   }
 }

@@ -3,24 +3,21 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>For Mridula | Digital Scrapbook</title>
-  <meta name="description" content="An editable Raksha Bandhan digital scrapbook website." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>For Mridula | 2026 → 2027 Keepsake</title>
+  <meta name="description" content="A New Year digital keepsake for my sister and forever best friend, Mridula." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Ga+Maamli&family=Patrick+Hand&family=Great+Vibes&family=Dancing+Script&family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 
-<body class="theme-vintage scrapbook-locked">
-  <div class="ambient-paper" aria-hidden="true"></div>
+<body class="theme-midnight scrapbook-locked">
+  <div class="ambient-stars" aria-hidden="true"></div>
 
-
-
-  <!-- Floating Audio Cassette Player -->
-  <!-- Floating Retro CD Player Button -->
+  <!-- Floating Retro CD Player Button (Frangipani) -->
   <div class="cd-player-widget" id="cd-player-widget">
     <audio id="bg-music" loop preload="none" src="./assets/audio/frangipani.mp3"></audio>
     <div class="cd-info-label" id="cd-info-label">Frangipani - Kaber Vasuki</div>
@@ -30,211 +27,188 @@
     </button>
   </div>
 
-  <!-- Floating Decorative Stickers -->
+  <!-- Floating Midnight Sparkles -->
   <div class="floating-stickers-container" aria-hidden="true">
-    <div class="sticker sticker-star sticker-pos-1">★</div>
+    <div class="sticker sticker-star sticker-pos-1">✦</div>
     <div class="sticker sticker-heart sticker-pos-2">♥</div>
-    <div class="sticker sticker-flower sticker-pos-3">🌸</div>
+    <div class="sticker sticker-moon sticker-pos-3">☾</div>
     <div class="sticker sticker-sparkle sticker-pos-4">✨</div>
   </div>
 
   <main class="scrapbook-shell">
     <section class="hero" id="cover" aria-labelledby="cover-title">
-      <div class="ribbon" data-content="coverRibbon">Raksha Bandhan scrapbook</div>
+      <div class="ribbon" data-content="coverRibbon">New Year 2027 Keepsake</div>
+
       <div class="cover-card envelope-wrapper" id="envelope-wrapper">
-        <!-- Envelope Base Back -->
+        <!-- Keepsake Base Back -->
         <div class="envelope-back"></div>
 
-        <!-- Inside Letter (Slides up out of envelope) -->
+        <!-- Inside Letter (Slides up when seal breaks) -->
         <div class="envelope-letter" id="envelope-letter">
           <p class="handwritten" data-content="coverHandwritten">
             To my bestest best friend
           </p>
           <h1 id="cover-title" data-content="coverTitle">
-            For My Sister, Mridula
+            One more year of us bitch!!
           </h1>
           <p class="cover-subtitle" data-content="coverSubtitle">
-            A tiny digital scrapbook filled with memories, arguments, and things I probably don't say often enough.
+            I missed Raksha Bandhan, so I rebuilt this from scratch for 2027—for sticking by me through thick and thin all year.
           </p>
-          <div class="cover-details" aria-label="Cover details">
-            <span data-content="coverDetailOne">From: Your Brother</span>
-            <span data-content="coverDetailTwo">To: Mridula</span>
-            <span data-content="coverDetailThree">Occasion: Raksha Bandhan</span>
-          </div>
           <div class="cover-actions">
             <a class="primary-button" href="#intro" id="enter-scrapbook-btn" data-content="coverPrimaryButton">
-              Open the scrapbook
+              Step into 2027
             </a>
           </div>
         </div>
 
-        <!-- Top Flap (folds up) -->
+        <!-- Midnight Flaps -->
         <div class="envelope-flap envelope-flap-top"></div>
-
-        <!-- Bottom Flap (folds down) -->
         <div class="envelope-flap envelope-flap-bottom"></div>
-
-        <!-- Left Flap (folds left) -->
         <div class="envelope-flap envelope-flap-left"></div>
-
-        <!-- Right Flap (folds right) -->
         <div class="envelope-flap envelope-flap-right"></div>
 
-        <!-- Twine Cord Lines and Bow Knot for Envelope Style -->
+        <!-- Gold Ribbon & Wax Seal -->
         <div class="envelope-twine" id="envelope-twine" aria-hidden="true">
           <div class="twine twine-horizontal"></div>
           <div class="twine twine-vertical"></div>
-          <div class="twine-bow"></div>
+          <div class="seal-emblem">2027</div>
         </div>
 
-        <!-- Front Seal trigger action -->
+        <!-- Front Seal Action -->
         <div class="envelope-front-actions" id="envelope-front-actions">
+          <p class="seal-teaser" data-content="sealTeaser">2026 → 2027 • For Mridula</p>
           <button class="primary-button open-env-btn" type="button" id="open-envelope-btn">
-            💌 Untie & Open Letter
+            ✨ Break the Seal & Open
           </button>
         </div>
       </div>
     </section>
 
-
-
     <section class="page spread intro-page" id="intro">
       <div class="page-number">01</div>
       <div class="page-copy">
-        <p class="kicker">Okay, where do I even start?</p>
-        <h2 data-content="introTitle">
-          This is where your real opening letter goes.
-        </h2>
+        <p class="kicker">2026 in review</p>
+        <h2 data-content="introTitle">Through thick and thin, still us.</h2>
         <p data-content="introText">
-          Replace this with a warm, slightly funny opening. Tell her why you
-          made this instead of writing a normal letter, and make it sound like
-          you.
+          Opening letter goes here.
         </p>
       </div>
       <div class="photo-stack" aria-label="Editable photo placeholders">
         <figure class="photo-card rotate-left">
           <img data-image="introPhotoOne" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="introPhotoOneCaption">Add photo caption</figcaption>
+          <figcaption data-content="introPhotoOneCaption">Favorite 2026 memory</figcaption>
         </figure>
         <figure class="photo-card rotate-right">
           <img data-image="introPhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="introPhotoTwoCaption">Another memory</figcaption>
+          <figcaption data-content="introPhotoTwoCaption">Another classic moment</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="page semester-spread" id="sem1">
+    <section class="page semester-spread" id="ch1">
       <div class="page-number">02</div>
       <div class="page-copy">
-        <p class="kicker">Our story</p>
-        <h2 data-content="sem1Title">Semester 1</h2>
-        <p data-content="sem1Text">
-          Describe what Semester 1 was like.
-        </p>
+        <p class="kicker">2026 • Chapter 01</p>
+        <h2 data-content="ch1Title">The Thick & Thin</h2>
+        <p data-content="ch1Text">Chapter 1 story goes here.</p>
       </div>
       <div class="photo-column-4">
         <figure class="photo-card">
-          <img data-image="sem1PhotoOne" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem1PhotoOneCaption">Memory 1</figcaption>
+          <img data-image="ch1PhotoOne" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch1PhotoOneCaption">Memory 1</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="sem1PhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem1PhotoTwoCaption">Memory 2</figcaption>
+          <img data-image="ch1PhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch1PhotoTwoCaption">Memory 2</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="sem1PhotoThree" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem1PhotoThreeCaption">Memory 3</figcaption>
+          <img data-image="ch1PhotoThree" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch1PhotoThreeCaption">Memory 3</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="sem1PhotoFour" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem1PhotoFourCaption">Memory 4</figcaption>
+          <img data-image="ch1PhotoFour" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch1PhotoFourCaption">Memory 4</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="page semester-spread" id="sem2">
+    <section class="page semester-spread" id="ch2">
       <div class="page-number">03</div>
       <div class="page-copy">
-        <p class="kicker">Our story</p>
-        <h2 data-content="sem2Title">Semester 2</h2>
-        <p data-content="sem2Text">
-          Describe what Semester 2 was like.
-        </p>
+        <p class="kicker">2026 • Chapter 02</p>
+        <h2 data-content="ch2Title">Miles Apart, Still Close</h2>
+        <p data-content="ch2Text">Chapter 2 story goes here.</p>
       </div>
       <div class="photo-column-4">
         <figure class="photo-card">
-          <img data-image="sem2PhotoOne" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem2PhotoOneCaption">Memory 1</figcaption>
+          <img data-image="ch2PhotoOne" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch2PhotoOneCaption">Memory 1</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="sem2PhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem2PhotoTwoCaption">Memory 2</figcaption>
+          <img data-image="ch2PhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch2PhotoTwoCaption">Memory 2</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="sem2PhotoThree" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem2PhotoThreeCaption">Memory 3</figcaption>
+          <img data-image="ch2PhotoThree" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch2PhotoThreeCaption">Memory 3</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="sem2PhotoFour" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem2PhotoFourCaption">Memory 4</figcaption>
+          <img data-image="ch2PhotoFour" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch2PhotoFourCaption">Memory 4</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="page semester-spread" id="sem3">
+    <section class="page semester-spread" id="ch3">
       <div class="page-number">04</div>
       <div class="page-copy">
-        <p class="kicker">Our story</p>
-        <h2 data-content="sem3Title">Semester 3</h2>
-        <p data-content="sem3Text">
-          Describe what Semester 3 was like.
-        </p>
+        <p class="kicker">2026 • Chapter 03</p>
+        <h2 data-content="ch3Title">Unfiltered Chaos</h2>
+        <p data-content="ch3Text">Chapter 3 story goes here.</p>
       </div>
       <div class="photo-column-4">
         <figure class="photo-card">
-          <img data-image="sem3PhotoOne" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem3PhotoOneCaption">Memory 1</figcaption>
+          <img data-image="ch3PhotoOne" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch3PhotoOneCaption">Memory 1</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="sem3PhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem3PhotoTwoCaption">Memory 2</figcaption>
+          <img data-image="ch3PhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch3PhotoTwoCaption">Memory 2</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="sem3PhotoThree" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem3PhotoThreeCaption">Memory 3</figcaption>
+          <img data-image="ch3PhotoThree" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch3PhotoThreeCaption">Memory 3</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="sem3PhotoFour" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem3PhotoFourCaption">Memory 4</figcaption>
+          <img data-image="ch3PhotoFour" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch3PhotoFourCaption">Memory 4</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="page semester-spread" id="sem4">
+    <section class="page semester-spread" id="ch4">
       <div class="page-number">05</div>
       <div class="page-copy">
-        <p class="kicker">Our story</p>
-        <h2 data-content="sem4Title">Semester 4</h2>
-        <p data-content="sem4Text">
-          Describe what Semester 4 was like.
-        </p>
+        <p class="kicker">2026 • Chapter 04</p>
+        <h2 data-content="ch4Title">Still Choosing Us</h2>
+        <p data-content="ch4Text">Chapter 4 story goes here.</p>
       </div>
       <div class="photo-column-4">
         <figure class="photo-card">
-          <img data-image="sem4PhotoOne" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem4PhotoOneCaption">Memory 1</figcaption>
+          <img data-image="ch4PhotoOne" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch4PhotoOneCaption">Memory 1</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="sem4PhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem4PhotoTwoCaption">Memory 2</figcaption>
+          <img data-image="ch4PhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch4PhotoTwoCaption">Memory 2</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="sem4PhotoThree" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem4PhotoThreeCaption">Memory 3</figcaption>
+          <img data-image="ch4PhotoThree" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch4PhotoThreeCaption">Memory 3</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="sem4PhotoFour" src="./assets/photos/placeholder.svg" alt="" />
-          <figcaption data-content="sem4PhotoFourCaption">Memory 4</figcaption>
+          <img data-image="ch4PhotoFour" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="ch4PhotoFourCaption">Memory 4</figcaption>
         </figure>
       </div>
     </section>
@@ -242,10 +216,10 @@
     <section class="page" id="appreciation">
       <div class="page-number">06</div>
       <div class="section-heading">
-        <p class="kicker">Things I do not say enough</p>
-        <h2 data-content="appreciationTitle">Click each card</h2>
+        <p class="kicker">Things I don't say enough</p>
+        <h2 data-content="appreciationTitle">Why you're still my #1</h2>
         <p data-content="appreciationIntro">
-          Keep these small and honest. Each card flips open when clicked.
+          Click each card to flip it open.
         </p>
       </div>
       <div class="card-grid" data-appreciation-cards></div>
@@ -254,10 +228,10 @@
     <section class="page funny-page" id="funny">
       <div class="page-number">07</div>
       <div class="section-heading">
-        <p class="kicker">The annoying sister section</p>
-        <h2 data-content="funnyTitle">Evidence board of nonsense</h2>
+        <p class="kicker">The 2026 evidence board</p>
+        <h2 data-content="funnyTitle">Certified Best-Friend Chaos</h2>
         <p data-content="funnyIntro">
-          Add the dramatic, irritating, lovable things you can tease her about.
+          The official 2026 record of your most dramatic, irritating, and lovable habits.
         </p>
       </div>
       <div class="note-wall" data-funny-notes></div>
@@ -266,58 +240,59 @@
     <section class="page spread" id="thanks">
       <div class="page-number">08</div>
       <div class="page-copy">
-        <p class="kicker">When things were hard</p>
+        <p class="kicker">When 2026 got heavy</p>
         <h2 data-content="thanksTitle">The real thank-you page</h2>
-        <p data-content="thanksTextOne">
-          This page is for the serious part. Write what she did for you, what
-          it meant, and what you never properly thanked her for.
-        </p>
-        <p data-content="thanksTextTwo">
-          Keep it simple. The quieter this page is, the more it will land.
-        </p>
+        <p data-content="thanksTextOne"></p>
+        <p data-content="thanksTextTwo"></p>
       </div>
-      <figure class="polaroid-large">
-        <img data-image="thanksPhoto" src="./assets/photos/placeholder.svg" alt="" />
-        <figcaption data-content="thanksPhotoCaption">
-          Add a meaningful photo here
-        </figcaption>
-      </figure>
+      <div class="photo-stack" aria-label="Thank-you photos">
+        <figure class="photo-card rotate-left">
+          <img data-image="thanksPhoto" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="thanksPhotoCaption">Through thick and thin</figcaption>
+        </figure>
+        <figure class="photo-card rotate-right">
+          <img data-image="thanksPhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+          <figcaption data-content="thanksPhotoTwoCaption">Always my anchor</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="page" id="future">
       <div class="page-number">09</div>
       <div class="section-heading">
-        <p class="kicker">Ten years from now</p>
-        <h2 data-content="futureTitle">Future promises and predictions</h2>
-        <p data-content="futureIntro">
-          Add funny predictions, promises, and the things you hope are still
-          true ten years from now.
-        </p>
+        <p class="kicker">2027 & beyond</p>
+        <h2 data-content="futureTitle">Promises for the New Year</h2>
+        <p data-content="futureIntro"></p>
       </div>
       <div class="future-grid" data-future-items></div>
     </section>
 
     <section class="page final-page" id="final">
       <div class="page-number">10</div>
-      <div class="final-photo-frame">
-        <img data-image="finalPhoto" src="./assets/photos/placeholder.svg" alt="" />
+      <div class="photo-stack">
+        <figure class="photo-card rotate-left">
+          <img data-image="finalPhoto" src="./assets/photos/placeholder.svg" alt="" />
+        </figure>
+        <figure class="photo-card rotate-right">
+          <img data-image="finalPhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+        </figure>
       </div>
       <div class="final-copy">
-        <p class="handwritten" data-content="finalEyebrow">Final page placeholder</p>
-        <h2 data-content="finalTitle">Happy Raksha Bandhan, idiot.</h2>
-        <p data-content="finalMessage">
-          Replace this with your final short message. Distance does not have
-          to make this feel smaller.
-        </p>
+        <p class="handwritten" data-content="finalEyebrow">Here's to 2027</p>
+        <h2 data-content="finalTitle">Happy New Year, Mridula.</h2>
+        <p data-content="finalMessage"></p>
 
-        <button class="primary-button" type="button" data-confetti>
-          One last click
-        </button>
+        <div class="pact-actions">
+          <button class="primary-button" type="button" id="pact-button" data-confetti>
+            ✨ Seal Our 2027 Pact
+          </button>
+          <span class="pact-badge" id="pact-badge" aria-live="polite">
+            2027 Best Friends Forever Pact • Sealed ✓
+          </span>
+        </div>
       </div>
     </section>
   </main>
-
-
 
   <!-- Polaroid Zoom Modal -->
   <div class="zoom-modal" id="zoom-modal" role="dialog" aria-modal="true" aria-hidden="true">
