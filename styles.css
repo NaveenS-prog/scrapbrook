@@ -170,32 +170,8 @@ a {
   border-color: var(--rose);
 }
 
-.note {
-  position: fixed;
-  right: 48px;
-  color: var(--gold);
-  font-size: 1.2rem;
-  pointer-events: none;
-  z-index: 41;
-  animation: floatNote 2s ease-out forwards;
-}
-
 @keyframes spinDisc {
   to { transform: rotate(360deg); }
-}
-
-@keyframes floatNote {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(0deg) scale(0.8);
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(calc(var(--x, 0) * 1px), -70px) rotate(calc(var(--r, 0) * 1deg)) scale(1.15);
-  }
 }
 
 /* Floating Midnight Stickers */

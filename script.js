@@ -110,39 +110,6 @@ const cdButton = document.getElementById("cd-button");
 const bgMusic = document.getElementById("bg-music");
 const cdSpindleIcon = document.getElementById("cd-spindle-icon");
 
-let noteInterval = null;
-function startFloatingNotes() {
-  if (noteInterval) return;
-  const notes = ["♩", "♪", "♫", "♬"];
-  noteInterval = setInterval(() => {
-    if (!cdPlayerWidget || !bgMusic || bgMusic.paused) {
-      stopFloatingNotes();
-      return;
-    }
-    const note = document.createElement("div");
-    note.className = "note";
-    note.textContent = notes[Math.floor(Math.random() * notes.length)];
-
-    const x = Math.floor(Math.random() * 60) - 30;
-    const r = Math.floor(Math.random() * 90) - 45;
-
-    note.style.setProperty("--x", x);
-    note.style.setProperty("--r", r);
-    note.style.left = "calc(50% - 10px)";
-    note.style.bottom = "80px";
-
-    cdPlayerWidget.appendChild(note);
-    setTimeout(() => note.remove(), 2000);
-  }, 600);
-}
-
-function stopFloatingNotes() {
-  if (noteInterval) {
-    clearInterval(noteInterval);
-    noteInterval = null;
-  }
-}
-
 if (cdButton && bgMusic) {
   const cdInfoLabel = document.getElementById("cd-info-label");
   const showMissingAudioState = () => {
@@ -150,7 +117,6 @@ if (cdButton && bgMusic) {
     cdButton.classList.add("audio-missing");
     if (cdSpindleIcon) cdSpindleIcon.textContent = "!";
     if (cdInfoLabel) cdInfoLabel.textContent = "Add assets/audio/frangipani.mp3";
-    stopFloatingNotes();
   };
 
   cdButton.addEventListener("click", () => {
@@ -162,7 +128,6 @@ if (cdButton && bgMusic) {
           cdButton.classList.add("playing");
           if (cdSpindleIcon) cdSpindleIcon.textContent = "❚❚";
           if (cdInfoLabel) cdInfoLabel.textContent = "Frangipani - Kaber Vasuki";
-          startFloatingNotes();
         })
         .catch(() => {
           showMissingAudioState();
@@ -172,7 +137,6 @@ if (cdButton && bgMusic) {
       cdButton.classList.remove("playing");
       if (cdSpindleIcon) cdSpindleIcon.textContent = "▶";
       if (cdInfoLabel) cdInfoLabel.textContent = "Frangipani - Kaber Vasuki";
-      stopFloatingNotes();
     }
   });
 
