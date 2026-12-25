@@ -226,3 +226,115 @@ function launchConfetti(count = 48) {
     window.setTimeout(() => piece.remove(), 2100);
   }
 }
+
+// Page 11: Gift Wishlist & Compulsory 2027 Meetup
+const wishlistContainer = document.querySelector("[data-wishlist-items]");
+const wishlistNote = document.getElementById("wishlist-note");
+const wishlistSubmitBtn = document.getElementById("wishlist-submit-btn");
+const wishlistCopyBtn = document.getElementById("wishlist-copy-btn");
+const wishlistSummary = document.getElementById("wishlist-summary");
+
+const wishlistData = Array.isArray(content.wishlistItems) ? content.wishlistItems : [];
+let noteTimer = null;
+
+function showWishlistNote(message) {
+  if (!wishlistNote) return;
+  wishlistNote.textContent = message;
+  wishlistNote.classList.add("is-visible");
+  if (noteTimer) clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => {
+    wishlistNote.classList.remove("is-visible");
+  }, 2600);
+}
+
+if (wishlistContainer && wishlistData.length) {
+  wishlistContainer.innerHTML = wishlistData
+    .map((item) => {
+      const isRequired = Boolean(item.required);
+      const badgeText = item.badge || (isRequired ? "Required" : "");
+      return `
+        <div class="wishlist-item ${isRequired ? "is-required is-selected" : ""}" data-wishlist-id="${item.id}">
+          <label class="wishlist-label">
+            <input
+              type="checkbox"
+              class="wishlist-checkbox"
+              value="${item.id}"
+              ${isRequired ? "checked data-required=\"true\"" : ""}
+            />
+            <span class="wishlist-check" aria-hidden="true">✓</span>
+            <span class="wishlist-body">
+              <span class="wishlist-title-row">
+                <strong>${item.title}</strong>
+                ${badgeText ? `<span class="wishlist-badge ${isRequired ? "is-required" : ""}">${badgeText}</span>` : ""}
+              </span>
+              ${item.detail ? `<span class="wishlist-detail">${item.detail}</span>` : ""}
+            </span>
+          </label>
+          ${
+            item.link
+              ? `<a class="wishlist-link" href="${item.link}" target="_blank" rel="noopener noreferrer">${item.linkLabel || "View link ↗"}</a>`
+              : ""
+          }
+        </div>
+      `;
+    })
+    .join("");
+
+  wishlistContainer.querySelectorAll(".wishlist-checkbox").forEach((checkbox) => {
+    checkbox.addEventListener("change", () => {
+      const row = checkbox.closest(".wishlist-item");
+      if (checkbox.dataset.required === "true" && !checkbox.checked) {
+        checkbox.checked = true;
+        row?.classList.add("is-selected");
+        row?.classList.remove("shake");
+        void row?.offsetWidth;
+        row?.classList.add("shake");
+        showWishlistNote("Nice try—meeting me twice in 2027 is mandatory.");
+        return;
+      }
+      row?.classList.toggle("is-selected", checkbox.checked);
+    });
+  });
+}
+
+function getSelectedWishlistItems() {
+  const checkedIds = new Set(
+    Array.from(document.querySelectorAll(".wishlist-checkbox:checked")).map((cb) => cb.value)
+  );
+  return wishlistData.filter((item) => item.required || checkedIds.has(item.id));
+}
+
+wishlistSubmitBtn?.addEventListener("click", () => {
+  const selected = getSelectedWishlistItems();
+  const names = selected.map((item) => item.title);
+  const optionalCount = selected.filter((item) => !item.required).length;
+
+  launchConfetti(42);
+  if (wishlistSummary) {
+    wishlistSummary.hidden = false;
+    wishlistSummary.innerHTML =
+      optionalCount > 0
+        ? `<strong>Locked in!</strong> You picked: ${names.join(", ")}. Screenshot this or send it to me.`
+        : `<strong>Locked in!</strong> At minimum we're definitely doing: ${names.join(", ")}. (No pressure on the MacBook... okay maybe a little.)`;
+  }
+  if (wishlistCopyBtn) {
+    wishlistCopyBtn.hidden = false;
+    wishlistCopyBtn.dataset.summary = `My 2027 gift pick(s) for you:\n- ${names.join("\n- ")}`;
+  }
+});
+
+wishlistCopyBtn?.addEventListener("click", () => {
+  const text = wishlistCopyBtn.dataset.summary || "";
+  if (!text) return;
+  navigator.clipboard?.writeText(text).then(
+    () => {
+      wishlistCopyBtn.textContent = "Copied ✓";
+      setTimeout(() => {
+        wishlistCopyBtn.textContent = "Copy Selection";
+      }, 2000);
+    },
+    () => {
+      showWishlistNote("Couldn't copy automatically — just screenshot it!");
+    }
+  );
+});

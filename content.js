@@ -112,7 +112,7 @@ window.scrapbookContent = {
   futureItems: [
     {
       title: "In 2027",
-      text: "More random calls, zero drifting apart, and actually sending your gifts on time instead of just a sneak peek.",
+      text: "More random calls, zero drifting apart, and actually sending your gifts on time instead of keeping your gift with me. I will send you your gift which I bought for you.",
     },
     {
       title: "I Promise",
@@ -130,4 +130,51 @@ window.scrapbookContent = {
     "Thank you for 2026, for every laugh, every late-night talk, and for sticking by me through thick and thin. Seal our 2027 Best Friend Pact below!",
   finalPhoto: "./assets/photos/21.jpeg",
   finalPhotoTwo: "./assets/photos/22.jpeg",
+
+  wishlistKicker: "Just in case you were wondering",
+  wishlistTitle: "If you feel like gifting me something...",
+  wishlistIntro:
+    "If you have no ideas, here are a few recommendations—and honestly, I'd deeply appreciate if you buy me any of these.",
+  wishlistItems: [
+    {
+      id: "macbook",
+      title: "MacBook Air (M5)",
+      detail: "32GB RAM • 512GB Storage • Sky Blue\n(this shows me that you truly love me)",
+      link: "https://www.apple.com/in/shop/buy-mac/macbook-air",
+      linkLabel: "View on Apple Store ↗",
+    },
+    {
+      id: "watch",
+      title: "A Watch",
+      detail: "Any nice watch is appreciated — if it is an automatic watch, I would love you too muchh.",
+    },
+    {
+      id: "claude",
+      title: "Claude Pro Subscription",
+      detail: "Monthly or annual — either works.",
+      link: "https://claude.com/pricing",
+      linkLabel: "See Claude Pro ↗",
+    },
+    {
+      id: "bracelet",
+      title: "A Matching Bracelet for Us",
+      detail: "One for you, one for me — maybe from Miso by Sonia.",
+      link: "https://misobysonia.com/collections/bracelets",
+      linkLabel: "Browse Miso by Sonia ↗",
+    },
+    {
+      id: "blurgvillage",
+      title: "Anything from Blurg Village",
+      detail: "Preferably a good blue or black baggy jean.",
+      link: "https://blurgvillage.com/",
+      linkLabel: "Browse Blurg Village ↗",
+    },
+    {
+      id: "meetup",
+      title: "Meet Me at Least Twice in 2027",
+      detail: "No excuses. This one is compulsory.",
+      required: true,
+      badge: "Required",
+    },
+  ],
 };
