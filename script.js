@@ -1,54 +1,309 @@
-// Midnight Seal Opening Sequence
+const content = window.scrapbookContent || {};
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => {
+    const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+    return map[ch];
+  });
+}
+
+// ---------- Ambient Starfield Canvas ----------
+(function initStarfield() {
+  const canvas = document.getElementById("starfield-canvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let stars = [];
+  let rafId = null;
+  let hidden = false;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.min(115, Math.max(46, Math.floor((width * height) / 14500)));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() < 0.75 ? 0.7 + Math.random() * 0.8 : 1.5 + Math.random() * 0.7,
+      baseAlpha: 0.25 + Math.random() * 0.5,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.0005 + Math.random() * 0.0012,
+      drift: (Math.random() - 0.5) * 0.06,
+      tint: Math.random() < 0.45 ? "246, 224, 174" : "255, 252, 244",
+    }));
+  }
+
+  function render(now) {
+    if (hidden) return;
+    ctx.clearRect(0, 0, width, height);
+    for (const s of stars) {
+      if (!prefersReducedMotion) {
+        s.y -= s.drift;
+        if (s.y < -4) s.y = height + 4;
+        if (s.y > height + 4) s.y = -4;
+      }
+      const twinkle = prefersReducedMotion ? 0 : Math.sin(now * s.speed + s.phase) * 0.25;
+      const alpha = Math.max(0.08, Math.min(0.92, s.baseAlpha + twinkle));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${s.tint}, ${alpha})`;
+      ctx.fill();
+    }
+    if (!prefersReducedMotion) {
+      rafId = requestAnimationFrame(render);
+    }
+  }
+
+  resize();
+  window.addEventListener("resize", () => {
+    const newW = window.innerWidth;
+    const newH = window.innerHeight;
+    // Ignore tiny mobile URL-bar height shifts so stars don't flicker while scrolling
+    if (Math.abs(newW - width) > 2 || Math.abs(newH - height) > 140) {
+      resize();
+      if (prefersReducedMotion) render(0);
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    hidden = document.hidden;
+    if (hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!hidden && !prefersReducedMotion && !rafId) {
+      rafId = requestAnimationFrame(render);
+    }
+  });
+
+  if (prefersReducedMotion) {
+    render(0);
+  } else {
+    rafId = requestAnimationFrame(render);
+  }
+})();
+
+// ---------- Champagne Gold Sparkler Canvas ----------
+const sparklerCanvas = document.getElementById("sparkler-canvas");
+const sparklerCtx = sparklerCanvas ? sparklerCanvas.getContext("2d") : null;
+let sparks = [];
+let sparkRafId = null;
+
+function resizeSparkler() {
+  if (!sparklerCanvas || !sparklerCtx) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  sparklerCanvas.width = Math.floor(window.innerWidth * dpr);
+  sparklerCanvas.height = Math.floor(window.innerHeight * dpr);
+  sparklerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resizeSparkler();
+window.addEventListener("resize", resizeSparkler);
+
+function launchSparklers(originX = window.innerWidth / 2, originY = window.innerHeight * 0.45, count = 72) {
+  if (!sparklerCtx || prefersReducedMotion) return;
+  const palette = ["#f7e3a8", "#e6b85c", "#fff9ea", "#d99b38", "#f3c778"];
+  for (let i = 0; i < count; i += 1) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 2.2 + Math.random() * 6.8;
+    sparks.push({
+      x: originX + (Math.random() - 0.5) * 40,
+      y: originY + (Math.random() - 0.5) * 24,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - (1.8 + Math.random() * 2.4),
+      size: 1.5 + Math.random() * 2.4,
+      life: 1,
+      decay: 0.011 + Math.random() * 0.012,
+      color: palette[i % palette.length],
+    });
+  }
+  if (!sparkRafId) sparkRafId = requestAnimationFrame(tickSparklers);
+}
+
+function tickSparklers() {
+  if (!sparklerCtx || !sparklerCanvas) return;
+  sparklerCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  sparks = sparks.filter((p) => p.life > 0.02);
+
+  for (const p of sparks) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.11;
+    p.vx *= 0.985;
+    p.life -= p.decay;
+
+    sparklerCtx.globalAlpha = Math.max(0, p.life);
+    sparklerCtx.fillStyle = p.color;
+    sparklerCtx.beginPath();
+    sparklerCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    sparklerCtx.fill();
+  }
+  sparklerCtx.globalAlpha = 1;
+
+  if (sparks.length > 0) {
+    sparkRafId = requestAnimationFrame(tickSparklers);
+  } else {
+    sparkRafId = null;
+    sparklerCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  }
+}
+
+// ---------- Vinyl Player (Frangipani) with Smooth Fade & Ring ----------
+const cdButton = document.getElementById("cd-button");
+const bgMusic = document.getElementById("bg-music");
+const cdInfoLabel = document.getElementById("cd-info-label");
+const cdProgressRing = document.getElementById("cd-progress-ring");
+const RING_CIRCUMFERENCE = 207.35;
+const TARGET_VOLUME = 0.82;
+let fadeTimer = null;
+
+function clearFade() {
+  if (fadeTimer) {
+    clearInterval(fadeTimer);
+    fadeTimer = null;
+  }
+}
+
+function showMissingAudioState() {
+  cdButton?.classList.remove("playing");
+  cdButton?.classList.add("audio-missing");
+  if (cdInfoLabel) cdInfoLabel.textContent = "Add assets/audio/frangipani.mp3";
+}
+
+function fadeAudioIn() {
+  if (!bgMusic) return;
+  clearFade();
+  bgMusic.volume = 0.04;
+  return bgMusic
+    .play()
+    .then(() => {
+      cdButton?.classList.remove("audio-missing");
+      cdButton?.classList.add("playing");
+      if (cdInfoLabel) cdInfoLabel.textContent = "Frangipani — Kaber Vasuki";
+      const start = performance.now();
+      const duration = 1200;
+      fadeTimer = setInterval(() => {
+        const progress = Math.min(1, (performance.now() - start) / duration);
+        bgMusic.volume = 0.04 + (TARGET_VOLUME - 0.04) * progress;
+        if (progress >= 1) clearFade();
+      }, 40);
+    })
+    .catch(() => {
+      showMissingAudioState();
+    });
+}
+
+function fadeAudioOut() {
+  if (!bgMusic) return;
+  clearFade();
+  const initial = bgMusic.volume || TARGET_VOLUME;
+  const start = performance.now();
+  const duration = 380;
+  fadeTimer = setInterval(() => {
+    const progress = Math.min(1, (performance.now() - start) / duration);
+    bgMusic.volume = initial * (1 - progress);
+    if (progress >= 1) {
+      clearFade();
+      bgMusic.pause();
+      bgMusic.volume = TARGET_VOLUME;
+      cdButton?.classList.remove("playing");
+    }
+  }, 30);
+}
+
+if (cdButton && bgMusic) {
+  cdButton.addEventListener("click", () => {
+    if (bgMusic.paused) {
+      fadeAudioIn();
+    } else {
+      fadeAudioOut();
+    }
+  });
+
+  bgMusic.addEventListener("timeupdate", () => {
+    if (!cdProgressRing || !bgMusic.duration) return;
+    const ratio = Math.min(1, bgMusic.currentTime / bgMusic.duration);
+    cdProgressRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
+  });
+
+  bgMusic.addEventListener("error", showMissingAudioState, true);
+}
+
+// ---------- Folio Opener Sequence ----------
 document.addEventListener("DOMContentLoaded", () => {
   document.body.classList.add("scrapbook-locked");
 
   const openEnvBtn = document.getElementById("open-envelope-btn");
   const envWrapper = document.getElementById("envelope-wrapper");
   const enterBtn = document.getElementById("enter-scrapbook-btn");
+  const scrollCue = document.getElementById("scroll-cue");
+  const soundOnOpen = document.getElementById("sound-on-open");
 
   if (openEnvBtn && envWrapper) {
     openEnvBtn.addEventListener("click", () => {
       if (envWrapper.classList.contains("untying")) return;
 
-      // Step 1: Break the 2027 wax seal & part gold ribbon
+      if (soundOnOpen?.checked && bgMusic?.paused) {
+        fadeAudioIn();
+      }
+
       envWrapper.classList.add("untying");
 
-      // Step 2: Open midnight flaps after 750ms
       setTimeout(() => {
         envWrapper.classList.add("opening");
-      }, 750);
+      }, 650);
 
-      // Step 3: Slide keepsake letter up, unlock scroll & burst gold sparkles
       setTimeout(() => {
         envWrapper.classList.add("revealed");
         document.body.classList.remove("scrapbook-locked");
         document.body.classList.add("scrapbook-unlocked");
-        launchConfetti(24);
-      }, 1500);
+        const rect = envWrapper.getBoundingClientRect();
+        launchSparklers(rect.left + rect.width / 2, rect.top + rect.height / 2, 64);
+        updateReadingProgress();
+      }, 1350);
     });
   }
 
-  if (enterBtn) {
-    enterBtn.addEventListener("click", (event) => {
-      event.preventDefault();
-      document.querySelector("#intro")?.scrollIntoView({ behavior: "smooth" });
-    });
-  }
+  const scrollToIntro = (event) => {
+    event?.preventDefault();
+    document.querySelector("#intro")?.scrollIntoView({ behavior: "smooth" });
+  };
+  enterBtn?.addEventListener("click", scrollToIntro);
+  scrollCue?.addEventListener("click", scrollToIntro);
 });
 
-const content = window.scrapbookContent || {};
-
-// Dynamic text nodes
+// ---------- Hydrate Content ----------
 document.querySelectorAll("[data-content]").forEach((node) => {
   const key = node.dataset.content;
   if (content[key]) node.textContent = content[key];
 });
 
-// Dynamic images
-document.querySelectorAll("[data-image]").forEach((image) => {
-  const key = image.dataset.image;
-  if (content[key]) image.src = content[key];
-  image.alt = image.closest("figure")?.querySelector("figcaption")?.textContent || "";
+// Dynamic images + Smart Portrait/Landscape Detection
+function applyOrientation(img) {
+  const frame = img.closest(".photo-frame");
+  if (!frame || !img.naturalWidth || !img.naturalHeight) return;
+  const isLandscape = img.naturalWidth > img.naturalHeight * 1.05;
+  frame.classList.toggle("is-landscape", isLandscape);
+  frame.classList.toggle("is-portrait", !isLandscape);
+}
+
+document.querySelectorAll("[data-image]").forEach((img) => {
+  const key = img.dataset.image;
+  if (content[key]) img.src = content[key];
+  img.alt = img.closest("figure")?.querySelector("figcaption")?.textContent || "2026 memory photo";
+
+  if (img.complete && img.naturalWidth) {
+    applyOrientation(img);
+  } else {
+    img.addEventListener("load", () => applyOrientation(img), { once: true });
+  }
 });
 
 // Appreciation flip cards
@@ -61,11 +316,11 @@ if (appreciationCards) {
           <span class="flip-card-inner">
             <span class="flip-face flip-front">
               <span class="card-number">${String(index + 1).padStart(2, "0")}</span>
-              <strong>${card.front}</strong>
-              <small>Click to open</small>
+              <strong>${escapeHtml(card.front)}</strong>
+              <small>Tap to reveal</small>
             </span>
             <span class="flip-face flip-back">
-              <span>${card.back}</span>
+              <span>${escapeHtml(card.back)}</span>
             </span>
           </span>
         </button>
@@ -85,7 +340,7 @@ if (appreciationCards) {
 const funnyNotes = document.querySelector("[data-funny-notes]");
 if (funnyNotes) {
   funnyNotes.innerHTML = (content.funnyNotes || [])
-    .map((note, index) => `<p class="sticky-note note-${(index % 5) + 1}">${note}</p>`)
+    .map((note, index) => `<p class="sticky-note note-${(index % 5) + 1}">${escapeHtml(note)}</p>`)
     .join("");
 }
 
@@ -96,142 +351,201 @@ if (futureItems) {
     .map(
       (item) => `
         <article class="future-item">
-          <h3>${item.title}</h3>
-          <p>${item.text}</p>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.text)}</p>
         </article>
       `
     )
     .join("");
 }
 
-// Floating Retro CD Player Button Controller (Frangipani)
-const cdPlayerWidget = document.getElementById("cd-player-widget");
-const cdButton = document.getElementById("cd-button");
-const bgMusic = document.getElementById("bg-music");
-const cdSpindleIcon = document.getElementById("cd-spindle-icon");
+// ---------- Reading Progress & Chapter Rail ----------
+const progressBar = document.getElementById("reading-progress-bar");
+const pages = Array.from(document.querySelectorAll(".page"));
+const chapterDotsWrap = document.getElementById("chapter-dots");
+const chapterCounter = document.getElementById("chapter-counter");
 
-if (cdButton && bgMusic) {
-  const cdInfoLabel = document.getElementById("cd-info-label");
-  const showMissingAudioState = () => {
-    cdButton.classList.remove("playing");
-    cdButton.classList.add("audio-missing");
-    if (cdSpindleIcon) cdSpindleIcon.textContent = "!";
-    if (cdInfoLabel) cdInfoLabel.textContent = "Add assets/audio/frangipani.mp3";
-  };
+if (chapterDotsWrap && pages.length) {
+  chapterDotsWrap.innerHTML = pages
+    .map(
+      (page, idx) =>
+        `<button class="chapter-dot ${idx === 0 ? "is-active" : ""}" type="button" data-target="#${page.id}" data-tooltip="${String(idx + 1).padStart(2, "0")} — ${escapeHtml(page.dataset.label || page.id)}" aria-label="Jump to page ${idx + 1}"></button>`
+    )
+    .join("");
 
-  cdButton.addEventListener("click", () => {
-    if (bgMusic.paused) {
-      bgMusic
-        .play()
-        .then(() => {
-          cdButton.classList.remove("audio-missing");
-          cdButton.classList.add("playing");
-          if (cdSpindleIcon) cdSpindleIcon.textContent = "❚❚";
-          if (cdInfoLabel) cdInfoLabel.textContent = "Frangipani - Kaber Vasuki";
-        })
-        .catch(() => {
-          showMissingAudioState();
-        });
-    } else {
-      bgMusic.pause();
-      cdButton.classList.remove("playing");
-      if (cdSpindleIcon) cdSpindleIcon.textContent = "▶";
-      if (cdInfoLabel) cdInfoLabel.textContent = "Frangipani - Kaber Vasuki";
-    }
-  });
-
-  bgMusic.addEventListener("error", showMissingAudioState, true);
-}
-
-// Polaroid Click-to-Zoom Handler
-const zoomModal = document.getElementById("zoom-modal");
-const zoomImg = zoomModal?.querySelector(".zoom-img");
-const zoomCaption = zoomModal?.querySelector(".zoom-caption");
-const zoomClose = zoomModal?.querySelector(".zoom-close");
-
-function openZoom(src, captionText) {
-  if (!zoomModal || !zoomImg || !zoomCaption) return;
-  zoomImg.src = src;
-  zoomCaption.textContent = captionText || "";
-  zoomModal.classList.add("active");
-}
-
-if (zoomModal) {
-  zoomClose?.addEventListener("click", () => zoomModal.classList.remove("active"));
-  zoomModal.addEventListener("click", (event) => {
-    if (event.target === zoomModal || event.target === zoomClose) {
-      zoomModal.classList.remove("active");
-    }
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") zoomModal.classList.remove("active");
-  });
-}
-
-function registerPolaroidZoom() {
-  document
-    .querySelectorAll(".photo-card img, .polaroid-large img, .final-photo-frame img")
-    .forEach((img) => {
-      img.addEventListener("click", () => {
-        const figure = img.closest("figure") || img.closest(".final-photo-frame");
-        const caption = figure?.querySelector("figcaption")?.textContent || "2026 Memory";
-        openZoom(img.src, caption);
-      });
+  chapterDotsWrap.querySelectorAll(".chapter-dot").forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const target = document.querySelector(dot.dataset.target);
+      target?.scrollIntoView({ behavior: "smooth" });
     });
+  });
 }
-registerPolaroidZoom();
 
-// Page visibility observer
-const observer = new IntersectionObserver(
+const chapterDots = Array.from(document.querySelectorAll(".chapter-dot"));
+
+let progressTicking = false;
+function updateReadingProgress() {
+  if (!progressBar) return;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const pct = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
+  progressBar.style.width = `${pct}%`;
+  progressTicking = false;
+}
+
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!progressTicking) {
+      progressTicking = true;
+      requestAnimationFrame(updateReadingProgress);
+    }
+  },
+  { passive: true }
+);
+
+// Visibility & active chapter observers
+const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) entry.target.classList.add("is-visible");
     });
   },
-  { threshold: 0.16 }
+  { threshold: 0.14 }
 );
 
-document.querySelectorAll(".page").forEach((page) => observer.observe(page));
+const activeChapterObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const idx = pages.indexOf(entry.target);
+      if (idx === -1) return;
+      if (chapterCounter) {
+        chapterCounter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(pages.length).padStart(2, "0")}`;
+      }
+      chapterDots.forEach((dot, dIdx) => dot.classList.toggle("is-active", dIdx === idx));
+    });
+  },
+  { rootMargin: "-35% 0px -45% 0px", threshold: 0 }
+);
 
-// Final "Seal Our 2027 Pact" & Sparkler Confetti Handler
+pages.forEach((page) => {
+  revealObserver.observe(page);
+  activeChapterObserver.observe(page);
+});
+
+// ---------- Swipeable Gallery Lightbox ----------
+const zoomModal = document.getElementById("zoom-modal");
+const zoomImg = document.getElementById("zoom-img");
+const zoomCaption = document.getElementById("zoom-caption");
+const zoomCounter = document.getElementById("zoom-counter");
+const zoomClose = document.getElementById("zoom-close");
+const zoomPrev = document.getElementById("zoom-prev");
+const zoomNext = document.getElementById("zoom-next");
+
+const galleryImages = Array.from(document.querySelectorAll(".photo-card img"));
+let currentGalleryIndex = 0;
+
+function showGalleryItem(index) {
+  if (!galleryImages.length || !zoomImg || !zoomCaption) return;
+  currentGalleryIndex = (index + galleryImages.length) % galleryImages.length;
+  const img = galleryImages[currentGalleryIndex];
+  const caption = img.closest("figure")?.querySelector("figcaption")?.textContent || "2026 Memory";
+  zoomImg.src = img.src;
+  zoomImg.alt = caption;
+  zoomCaption.textContent = caption;
+  if (zoomCounter) {
+    zoomCounter.textContent = `${currentGalleryIndex + 1} / ${galleryImages.length}`;
+  }
+}
+
+function openLightbox(index) {
+  if (!zoomModal) return;
+  showGalleryItem(index);
+  zoomModal.classList.add("active");
+  zoomModal.setAttribute("aria-hidden", "false");
+}
+
+function closeLightbox() {
+  if (!zoomModal) return;
+  zoomModal.classList.remove("active");
+  zoomModal.setAttribute("aria-hidden", "true");
+}
+
+galleryImages.forEach((img, index) => {
+  img.addEventListener("click", () => openLightbox(index));
+});
+
+zoomClose?.addEventListener("click", closeLightbox);
+zoomPrev?.addEventListener("click", () => showGalleryItem(currentGalleryIndex - 1));
+zoomNext?.addEventListener("click", () => showGalleryItem(currentGalleryIndex + 1));
+
+zoomModal?.addEventListener("click", (event) => {
+  if (event.target === zoomModal) closeLightbox();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (!zoomModal?.classList.contains("active")) return;
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowLeft") showGalleryItem(currentGalleryIndex - 1);
+  if (event.key === "ArrowRight") showGalleryItem(currentGalleryIndex + 1);
+});
+
+// Touch swipe support on mobile
+let touchStartX = 0;
+zoomModal?.addEventListener(
+  "touchstart",
+  (event) => {
+    touchStartX = event.changedTouches[0]?.screenX || 0;
+  },
+  { passive: true }
+);
+zoomModal?.addEventListener(
+  "touchend",
+  (event) => {
+    const endX = event.changedTouches[0]?.screenX || 0;
+    const delta = endX - touchStartX;
+    if (Math.abs(delta) > 48) {
+      showGalleryItem(delta > 0 ? currentGalleryIndex - 1 : currentGalleryIndex + 1);
+    }
+  },
+  { passive: true }
+);
+
+// ---------- Page 10: Seal Our 2027 Pact ----------
 const pactButton = document.getElementById("pact-button");
 const pactBadge = document.getElementById("pact-badge");
+const pactBadgeText = document.getElementById("pact-badge-text");
+const pactStampDate = document.getElementById("pact-stamp-date");
 const finalPage = document.getElementById("final");
 
-pactButton?.addEventListener("click", () => {
+pactButton?.addEventListener("click", (event) => {
   pactButton.disabled = true;
-  launchConfetti(54);
+  const rect = event.currentTarget.getBoundingClientRect();
+  launchSparklers(rect.left + rect.width / 2, rect.top, 88);
 
   if (finalPage && !finalPage.classList.contains("pact-sealed")) {
+    const stampLabel = new Date().toLocaleDateString("en-IN", {
+      month: "short",
+      year: "numeric",
+    }).toUpperCase();
     finalPage.classList.add("pact-sealed");
+    if (pactStampDate) pactStampDate.textContent = stampLabel;
+    if (pactBadgeText) pactBadgeText.textContent = `2027 Best Friends Pact • Sealed ${stampLabel}`;
     pactBadge?.classList.add("is-visible");
-    pactButton.textContent = "✨ Celebrate 2027 Again";
+    pactButton.textContent = "Celebrate 2027 Again";
   }
 
   window.setTimeout(() => {
     pactButton.disabled = false;
-  }, 1100);
+  }, 900);
 });
 
-function launchConfetti(count = 48) {
-  const colors = ["#e6b85c", "#f7e7ce", "#d97757", "#64b6ac", "#f4d35e", "#ffffff"];
-  for (let index = 0; index < count; index += 1) {
-    const piece = document.createElement("span");
-    piece.className = "confetti-piece";
-    piece.style.left = `${Math.random() * 100}%`;
-    piece.style.background = colors[index % colors.length];
-    piece.style.animationDelay = `${Math.random() * 0.25}s`;
-    piece.style.transform = `rotate(${Math.random() * 160}deg)`;
-    document.body.appendChild(piece);
-    window.setTimeout(() => piece.remove(), 2100);
-  }
-}
-
-// Page 11: Gift Wishlist & Compulsory 2027 Meetup
+// ---------- Page 11: Gift Wishlist & Compulsory 2027 Meetup ----------
 const wishlistContainer = document.querySelector("[data-wishlist-items]");
 const wishlistNote = document.getElementById("wishlist-note");
 const wishlistSubmitBtn = document.getElementById("wishlist-submit-btn");
 const wishlistCopyBtn = document.getElementById("wishlist-copy-btn");
+const wishlistWaBtn = document.getElementById("wishlist-wa-btn");
 const wishlistSummary = document.getElementById("wishlist-summary");
 
 const wishlistData = Array.isArray(content.wishlistItems) ? content.wishlistItems : [];
@@ -253,26 +567,26 @@ if (wishlistContainer && wishlistData.length) {
       const isRequired = Boolean(item.required);
       const badgeText = item.badge || (isRequired ? "Required" : "");
       return `
-        <div class="wishlist-item ${isRequired ? "is-required is-selected" : ""}" data-wishlist-id="${item.id}">
+        <div class="wishlist-item ${isRequired ? "is-required is-selected" : ""}" data-wishlist-id="${escapeHtml(item.id)}">
           <label class="wishlist-label">
             <input
               type="checkbox"
               class="wishlist-checkbox"
-              value="${item.id}"
-              ${isRequired ? "checked data-required=\"true\"" : ""}
+              value="${escapeHtml(item.id)}"
+              ${isRequired ? 'checked data-required="true"' : ""}
             />
             <span class="wishlist-check" aria-hidden="true">✓</span>
             <span class="wishlist-body">
               <span class="wishlist-title-row">
-                <strong>${item.title}</strong>
-                ${badgeText ? `<span class="wishlist-badge ${isRequired ? "is-required" : ""}">${badgeText}</span>` : ""}
+                <strong>${escapeHtml(item.title)}</strong>
+                ${badgeText ? `<span class="wishlist-badge ${isRequired ? "is-required" : ""}">${escapeHtml(badgeText)}</span>` : ""}
               </span>
-              ${item.detail ? `<span class="wishlist-detail">${item.detail}</span>` : ""}
+              ${item.detail ? `<span class="wishlist-detail">${escapeHtml(item.detail)}</span>` : ""}
             </span>
           </label>
           ${
             item.link
-              ? `<a class="wishlist-link" href="${item.link}" target="_blank" rel="noopener noreferrer">${item.linkLabel || "View link ↗"}</a>`
+              ? `<a class="wishlist-link" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.linkLabel || "View link ↗")}</a>`
               : ""
           }
         </div>
@@ -304,22 +618,29 @@ function getSelectedWishlistItems() {
   return wishlistData.filter((item) => item.required || checkedIds.has(item.id));
 }
 
-wishlistSubmitBtn?.addEventListener("click", () => {
+wishlistSubmitBtn?.addEventListener("click", (event) => {
   const selected = getSelectedWishlistItems();
   const names = selected.map((item) => item.title);
   const optionalCount = selected.filter((item) => !item.required).length;
+  const shareText = `My 2027 gift pick(s) for you:\n- ${names.join("\n- ")}`;
 
-  launchConfetti(42);
+  const rect = event.currentTarget.getBoundingClientRect();
+  launchSparklers(rect.left + rect.width / 2, rect.top, 64);
+
   if (wishlistSummary) {
     wishlistSummary.hidden = false;
     wishlistSummary.innerHTML =
       optionalCount > 0
-        ? `<strong>Locked in!</strong> You picked: ${names.join(", ")}. Screenshot this or send it to me.`
-        : `<strong>Locked in!</strong> At minimum we're definitely doing: ${names.join(", ")}. (No pressure on the MacBook... okay maybe a little.)`;
+        ? `<strong>Locked in!</strong> You picked: ${escapeHtml(names.join(", "))}. Send it straight on WhatsApp or copy it below.`
+        : `<strong>Locked in!</strong> At minimum we're definitely doing: ${escapeHtml(names.join(", "))}. (No pressure on the MacBook... okay maybe a little.)`;
+  }
+  if (wishlistWaBtn) {
+    wishlistWaBtn.hidden = false;
+    wishlistWaBtn.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
   }
   if (wishlistCopyBtn) {
     wishlistCopyBtn.hidden = false;
-    wishlistCopyBtn.dataset.summary = `My 2027 gift pick(s) for you:\n- ${names.join("\n- ")}`;
+    wishlistCopyBtn.dataset.summary = shareText;
   }
 });
 

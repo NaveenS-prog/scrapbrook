@@ -4,300 +4,446 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>For Mridula | 2026 → 2027 Keepsake</title>
-  <meta name="description" content="A New Year digital keepsake for my sister and forever best friend, Mridula." />
+  <meta name="theme-color" content="#090e1c" />
+  <title>For Mridula | 2026 – 2027 Keepsake</title>
+  <meta name="description" content="A Midnight Keepsake for my bestest best friend, Mridula — 2026 to 2027." />
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="For Mridula — 2026 to 2027 Keepsake" />
+  <meta property="og:description" content="One more year of us. Open with sound on — Frangipani." />
+  <meta property="og:url" content="https://mridula-scrapbook.vercel.app/" />
+  <meta property="og:image" content="https://mridula-scrapbook.vercel.app/assets/images/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="For Mridula — 2026 to 2027 Keepsake" />
+  <meta name="twitter:description" content="One more year of us. Open with sound on — Frangipani." />
+  <meta name="twitter:image" content="https://mridula-scrapbook.vercel.app/assets/images/og-preview.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 
 <body class="theme-midnight scrapbook-locked">
-  <div class="ambient-stars" aria-hidden="true"></div>
+  <!-- Ambient Starfield & Cotton Paper Grain -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <canvas id="sparkler-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
 
-  <!-- Floating Retro CD Player Button (Frangipani) -->
+  <!-- Reading Progress Hairline -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress-bar" id="reading-progress-bar"></div>
+  </div>
+
+  <!-- Subtle Floating Chapter Indicator -->
+  <nav class="chapter-rail" id="chapter-rail" aria-label="Chapter navigation">
+    <span class="chapter-counter" id="chapter-counter">01 / 11</span>
+    <div class="chapter-dots" id="chapter-dots"></div>
+  </nav>
+
+  <!-- Floating Vinyl Player (Frangipani) -->
   <div class="cd-player-widget" id="cd-player-widget">
-    <audio id="bg-music" loop preload="none" src="./assets/audio/frangipani.mp3"></audio>
-    <div class="cd-info-label" id="cd-info-label">Frangipani - Kaber Vasuki</div>
+    <audio id="bg-music" loop preload="metadata" src="./assets/audio/frangipani.mp3"></audio>
+    <div class="cd-info-label" id="cd-info-label">Frangipani — Kaber Vasuki</div>
     <button class="cd-btn" id="cd-button" type="button" aria-label="Toggle music: Frangipani by Kaber Vasuki">
-      <img class="cd-cover-art" src="./assets/images/frangipani-cover.png" alt="" />
-      <span class="cd-spindle" id="cd-spindle-icon">▶</span>
+      <svg class="cd-progress-svg" viewBox="0 0 72 72" aria-hidden="true">
+        <circle class="cd-progress-track" cx="36" cy="36" r="33" />
+        <circle class="cd-progress-ring" id="cd-progress-ring" cx="36" cy="36" r="33" />
+      </svg>
+      <img class="cd-cover-art" src="./assets/images/frangipani-cover.jpg" alt="" />
+      <span class="cd-spindle" id="cd-spindle-icon" aria-hidden="true">
+        <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M4.5 2.7a.6.6 0 0 1 .9-.5l8.1 5.3a.6.6 0 0 1 0 1L5.4 13.8a.6.6 0 0 1-.9-.5V2.7Z" />
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor">
+          <rect x="3.5" y="2.5" width="3.2" height="11" rx="0.8" />
+          <rect x="9.3" y="2.5" width="3.2" height="11" rx="0.8" />
+        </svg>
+        <svg class="icon-alert" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 2a.9.9 0 0 1 .9.9v5.2a.9.9 0 1 1-1.8 0V2.9A.9.9 0 0 1 8 2Zm0 10.6a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z" />
+        </svg>
+      </span>
     </button>
   </div>
 
-  <!-- Floating Midnight Sparkles -->
-  <div class="floating-stickers-container" aria-hidden="true">
-    <div class="sticker sticker-star sticker-pos-1">✦</div>
-    <div class="sticker sticker-heart sticker-pos-2">♥</div>
-    <div class="sticker sticker-moon sticker-pos-3">☾</div>
-    <div class="sticker sticker-sparkle sticker-pos-4">✨</div>
-  </div>
-
   <main class="scrapbook-shell">
+    <!-- Folio Opener -->
     <section class="hero" id="cover" aria-labelledby="cover-title">
-      <div class="ribbon" data-content="coverRibbon">New Year 2027 Keepsake</div>
+      <div class="edition-mark" data-content="coverRibbon">New Year 2027 Keepsake</div>
 
       <div class="cover-card envelope-wrapper" id="envelope-wrapper">
-        <!-- Keepsake Base Back -->
+        <div class="folio-frame" aria-hidden="true">
+          <span class="corner-mark tl"></span>
+          <span class="corner-mark tr"></span>
+          <span class="corner-mark bl"></span>
+          <span class="corner-mark br"></span>
+        </div>
+
         <div class="envelope-back"></div>
 
-        <!-- Inside Letter (Slides up when seal breaks) -->
+        <!-- Inside Archival Letter -->
         <div class="envelope-letter" id="envelope-letter">
-          <p class="handwritten" data-content="coverHandwritten">
+          <p class="letter-eyebrow" data-content="coverHandwritten">
             To my bestest best friend
           </p>
+          <div class="ornament-rule" aria-hidden="true">
+            <span></span><i></i><span></span>
+          </div>
           <h1 id="cover-title" data-content="coverTitle">
             One more year of us bitch!!
           </h1>
           <p class="cover-subtitle" data-content="coverSubtitle">
-            I missed Raksha Bandhan, so I rebuilt this from scratch for 2027—for sticking by me through thick and thin all year.
+            for my bestest best friend—thank you for putting up with me for another whole year.
           </p>
           <div class="cover-actions">
             <a class="primary-button" href="#intro" id="enter-scrapbook-btn" data-content="coverPrimaryButton">
               Step into 2027
             </a>
           </div>
+          <button class="scroll-cue" type="button" id="scroll-cue" aria-label="Scroll to page 1">
+            <span>Scroll to begin</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3v10M4 9l4 4 4-4" />
+            </svg>
+          </button>
         </div>
 
-        <!-- Midnight Flaps -->
+        <!-- Layered Midnight Folio Doors -->
         <div class="envelope-flap envelope-flap-top"></div>
         <div class="envelope-flap envelope-flap-bottom"></div>
         <div class="envelope-flap envelope-flap-left"></div>
         <div class="envelope-flap envelope-flap-right"></div>
 
-        <!-- Gold Ribbon & Wax Seal -->
+        <!-- Gold Ribbon & Sculpted SVG Seal -->
         <div class="envelope-twine" id="envelope-twine" aria-hidden="true">
           <div class="twine twine-horizontal"></div>
           <div class="twine twine-vertical"></div>
-          <div class="seal-emblem">2027</div>
+          <div class="seal-emblem">
+            <svg viewBox="0 0 120 120" class="seal-svg">
+              <defs>
+                <radialGradient id="sealGold" cx="35%" cy="30%" r="72%">
+                  <stop offset="0%" stop-color="#f8e1a2" />
+                  <stop offset="52%" stop-color="#dfa943" />
+                  <stop offset="100%" stop-color="#9e6d1c" />
+                </radialGradient>
+                <linearGradient id="sealRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff4d6" />
+                  <stop offset="100%" stop-color="#8b5e14" />
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="56" fill="url(#sealGold)" stroke="url(#sealRim)" stroke-width="2" />
+              <circle cx="60" cy="60" r="46" fill="none" stroke="#fff3d4" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="2.5 3.5" />
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#5b3d0a" stroke-opacity="0.35" stroke-width="1" />
+              <text x="60" y="67" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="700" font-size="29" fill="#231604" letter-spacing="1.5">2027</text>
+            </svg>
+            <span class="seal-sheen"></span>
+          </div>
         </div>
 
-        <!-- Front Seal Action -->
+        <!-- Front Seal Prompt -->
         <div class="envelope-front-actions" id="envelope-front-actions">
-          <p class="seal-teaser" data-content="sealTeaser">2026 → 2027 • For Mridula</p>
+          <p class="seal-teaser" data-content="sealTeaser">2026 – 2027 • For Mridula</p>
           <button class="primary-button open-env-btn" type="button" id="open-envelope-btn">
-            ✨ Break the Seal & Open
+            Break the Seal &amp; Open
           </button>
+          <label class="sound-toggle">
+            <input type="checkbox" id="sound-on-open" checked />
+            <span>Play <em>Frangipani</em> when opening</span>
+          </label>
         </div>
       </div>
     </section>
 
-    <section class="page spread intro-page" id="intro">
+    <!-- Page 01: Archival Cream -->
+    <section class="page page-cream spread intro-page" id="intro" data-label="Our 2026">
       <div class="page-number">01</div>
       <div class="page-copy">
         <p class="kicker">2026 in review</p>
-        <h2 data-content="introTitle">Through thick and thin, still us.</h2>
-        <p data-content="introText">
-          Opening letter goes here.
-        </p>
+        <h2 data-content="introTitle">Our 2026 in one place</h2>
+        <div class="short-rule" aria-hidden="true"></div>
+        <p data-content="introText">Opening letter goes here.</p>
       </div>
-      <div class="photo-stack" aria-label="Editable photo placeholders">
+      <div class="photo-stack" aria-label="Opening photos">
         <figure class="photo-card rotate-left">
-          <img data-image="introPhotoOne" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="introPhotoOne" src="./assets/photos/placeholder.svg" alt="" decoding="async" />
+          </div>
           <figcaption data-content="introPhotoOneCaption">Favorite 2026 memory</figcaption>
         </figure>
         <figure class="photo-card rotate-right">
-          <img data-image="introPhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="introPhotoTwo" src="./assets/photos/placeholder.svg" alt="" decoding="async" />
+          </div>
           <figcaption data-content="introPhotoTwoCaption">Another classic moment</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="page semester-spread" id="ch1">
+    <!-- Page 02: Chapter 01 (Cream, Text Left / Photos Right) -->
+    <section class="page page-cream semester-spread" id="ch1" data-label="Chapter 01">
       <div class="page-number">02</div>
       <div class="page-copy">
         <p class="kicker">2026 • Chapter 01</p>
-        <h2 data-content="ch1Title">The Thick & Thin</h2>
+        <h2 data-content="ch1Title">The Thick &amp; Thin</h2>
+        <div class="short-rule" aria-hidden="true"></div>
         <p data-content="ch1Text">Chapter 1 story goes here.</p>
       </div>
-      <div class="photo-column-4">
+      <div class="photo-grid-4">
         <figure class="photo-card">
-          <img data-image="ch1PhotoOne" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="ch1PhotoOne" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch1PhotoOneCaption">Memory 1</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="ch1PhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="ch1PhotoTwo" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch1PhotoTwoCaption">Memory 2</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="ch1PhotoThree" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="ch1PhotoThree" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch1PhotoThreeCaption">Memory 3</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="ch1PhotoFour" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="ch1PhotoFour" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch1PhotoFourCaption">Memory 4</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="page semester-spread" id="ch2">
+    <!-- Page 03: Chapter 02 (Midnight Velvet, Photos Left / Text Right) -->
+    <section class="page page-midnight semester-spread is-reversed" id="ch2" data-label="Chapter 02">
       <div class="page-number">03</div>
       <div class="page-copy">
         <p class="kicker">2026 • Chapter 02</p>
         <h2 data-content="ch2Title">Miles Apart, Still Close</h2>
+        <div class="short-rule" aria-hidden="true"></div>
         <p data-content="ch2Text">Chapter 2 story goes here.</p>
       </div>
-      <div class="photo-column-4">
+      <div class="photo-grid-4">
         <figure class="photo-card">
-          <img data-image="ch2PhotoOne" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="ch2PhotoOne" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch2PhotoOneCaption">Memory 1</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="ch2PhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="ch2PhotoTwo" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch2PhotoTwoCaption">Memory 2</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="ch2PhotoThree" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="ch2PhotoThree" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch2PhotoThreeCaption">Memory 3</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="ch2PhotoFour" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="ch2PhotoFour" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch2PhotoFourCaption">Memory 4</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="page semester-spread" id="ch3">
+    <!-- Page 04: Chapter 03 (Cream, Editorial Top + 4-Column Filmstrip) -->
+    <section class="page page-cream editorial-band" id="ch3" data-label="Chapter 03">
       <div class="page-number">04</div>
-      <div class="page-copy">
+      <div class="section-heading">
         <p class="kicker">2026 • Chapter 03</p>
         <h2 data-content="ch3Title">Unfiltered Chaos</h2>
+        <div class="short-rule" aria-hidden="true"></div>
         <p data-content="ch3Text">Chapter 3 story goes here.</p>
       </div>
-      <div class="photo-column-4">
-        <figure class="photo-card">
-          <img data-image="ch3PhotoOne" src="./assets/photos/placeholder.svg" alt="" />
+      <div class="photo-strip-4">
+        <figure class="photo-card rotate-left">
+          <div class="photo-frame">
+            <img data-image="ch3PhotoOne" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch3PhotoOneCaption">Memory 1</figcaption>
         </figure>
-        <figure class="photo-card">
-          <img data-image="ch3PhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+        <figure class="photo-card rotate-right">
+          <div class="photo-frame">
+            <img data-image="ch3PhotoTwo" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch3PhotoTwoCaption">Memory 2</figcaption>
         </figure>
-        <figure class="photo-card">
-          <img data-image="ch3PhotoThree" src="./assets/photos/placeholder.svg" alt="" />
+        <figure class="photo-card rotate-left">
+          <div class="photo-frame">
+            <img data-image="ch3PhotoThree" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch3PhotoThreeCaption">Memory 3</figcaption>
         </figure>
-        <figure class="photo-card">
-          <img data-image="ch3PhotoFour" src="./assets/photos/placeholder.svg" alt="" />
+        <figure class="photo-card rotate-right">
+          <div class="photo-frame">
+            <img data-image="ch3PhotoFour" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch3PhotoFourCaption">Memory 4</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="page semester-spread" id="ch4">
+    <!-- Page 05: Chapter 04 (Cream, Photos Left / Text Right) -->
+    <section class="page page-cream semester-spread is-reversed" id="ch4" data-label="Chapter 04">
       <div class="page-number">05</div>
       <div class="page-copy">
         <p class="kicker">2026 • Chapter 04</p>
         <h2 data-content="ch4Title">Still Choosing Us</h2>
+        <div class="short-rule" aria-hidden="true"></div>
         <p data-content="ch4Text">Chapter 4 story goes here.</p>
       </div>
-      <div class="photo-column-4">
+      <div class="photo-grid-4">
         <figure class="photo-card">
-          <img data-image="ch4PhotoOne" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="ch4PhotoOne" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch4PhotoOneCaption">Memory 1</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="ch4PhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="ch4PhotoTwo" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch4PhotoTwoCaption">Memory 2</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="ch4PhotoThree" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="ch4PhotoThree" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch4PhotoThreeCaption">Memory 3</figcaption>
         </figure>
         <figure class="photo-card">
-          <img data-image="ch4PhotoFour" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="ch4PhotoFour" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="ch4PhotoFourCaption">Memory 4</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="page" id="appreciation">
+    <!-- Page 06: Appreciation Flip Cards (Midnight Velvet) -->
+    <section class="page page-midnight" id="appreciation" data-label="Still My #1">
       <div class="page-number">06</div>
       <div class="section-heading">
         <p class="kicker">Things I don't say enough</p>
         <h2 data-content="appreciationTitle">Why you're still my #1</h2>
-        <p data-content="appreciationIntro">
-          Click each card to flip it open.
-        </p>
+        <div class="short-rule" aria-hidden="true"></div>
+        <p data-content="appreciationIntro">Click each card to flip it open.</p>
       </div>
       <div class="card-grid" data-appreciation-cards></div>
     </section>
 
-    <section class="page funny-page" id="funny">
+    <!-- Page 07: Chaos Board (Cream) -->
+    <section class="page page-cream funny-page" id="funny" data-label="Chaos Board">
       <div class="page-number">07</div>
       <div class="section-heading">
         <p class="kicker">The 2026 evidence board</p>
-        <h2 data-content="funnyTitle">Certified Best-Friend Chaos</h2>
-        <p data-content="funnyIntro">
-          The official 2026 record of your most dramatic, irritating, and lovable habits.
-        </p>
+        <h2 data-content="funnyTitle">Certified 2026 Best-Friend Chaos</h2>
+        <div class="short-rule" aria-hidden="true"></div>
+        <p data-content="funnyIntro">The official 2026 record of your most dramatic, irritating, and lovable habits.</p>
       </div>
       <div class="note-wall" data-funny-notes></div>
     </section>
 
-    <section class="page spread" id="thanks">
+    <!-- Page 08: Quiet Thank You (Midnight Velvet, Gallery Silence + Drop Cap) -->
+    <section class="page page-midnight spread thanks-page" id="thanks" data-label="Thank You">
       <div class="page-number">08</div>
       <div class="page-copy">
         <p class="kicker">When 2026 got heavy</p>
-        <h2 data-content="thanksTitle">The real thank-you page</h2>
-        <p data-content="thanksTextOne"></p>
+        <h2 data-content="thanksTitle">The Real Thank You</h2>
+        <div class="short-rule" aria-hidden="true"></div>
+        <p class="drop-cap" data-content="thanksTextOne"></p>
         <p data-content="thanksTextTwo"></p>
       </div>
       <div class="photo-stack" aria-label="Thank-you photos">
         <figure class="photo-card rotate-left">
-          <img data-image="thanksPhoto" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="thanksPhoto" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="thanksPhotoCaption">Through thick and thin</figcaption>
         </figure>
         <figure class="photo-card rotate-right">
-          <img data-image="thanksPhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="thanksPhotoTwo" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
           <figcaption data-content="thanksPhotoTwoCaption">Always my anchor</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="page" id="future">
+    <!-- Page 09: 2027 Promises (Cream) -->
+    <section class="page page-cream" id="future" data-label="2027 Promises">
       <div class="page-number">09</div>
       <div class="section-heading">
-        <p class="kicker">2027 & beyond</p>
+        <p class="kicker">2027 &amp; beyond</p>
         <h2 data-content="futureTitle">Promises for the New Year</h2>
+        <div class="short-rule" aria-hidden="true"></div>
         <p data-content="futureIntro"></p>
       </div>
       <div class="future-grid" data-future-items></div>
     </section>
 
-    <section class="page final-page" id="final">
+    <!-- Page 10: 2027 Best Friend Pact (Midnight Velvet + Stamp) -->
+    <section class="page page-midnight final-page" id="final" data-label="2027 Pact">
       <div class="page-number">10</div>
       <div class="photo-stack">
         <figure class="photo-card rotate-left">
-          <img data-image="finalPhoto" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="finalPhoto" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
         </figure>
         <figure class="photo-card rotate-right">
-          <img data-image="finalPhotoTwo" src="./assets/photos/placeholder.svg" alt="" />
+          <div class="photo-frame">
+            <img data-image="finalPhotoTwo" src="./assets/photos/placeholder.svg" alt="" loading="lazy" decoding="async" />
+          </div>
         </figure>
       </div>
       <div class="final-copy">
-        <p class="handwritten" data-content="finalEyebrow">Here's to 2027</p>
+        <p class="letter-eyebrow" data-content="finalEyebrow">Here's to 2027</p>
         <h2 data-content="finalTitle">Happy New Year, Mridula.</h2>
+        <div class="short-rule" aria-hidden="true"></div>
         <p data-content="finalMessage"></p>
 
         <div class="pact-actions">
           <button class="primary-button" type="button" id="pact-button" data-confetti>
-            ✨ Seal Our 2027 Pact
+            Seal Our 2027 Pact
           </button>
           <span class="pact-badge" id="pact-badge" aria-live="polite">
-            2027 Best Friends Forever Pact • Sealed ✓
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 8.5l3.2 3.2L13 5" />
+            </svg>
+            <span id="pact-badge-text">Sealed for 2027</span>
           </span>
         </div>
       </div>
+
+      <!-- Embossed Foil Stamp (revealed on click) -->
+      <div class="pact-stamp" id="pact-stamp" aria-hidden="true">
+        <span>SEALED</span>
+        <strong>2027</strong>
+        <small id="pact-stamp-date">BEST FRIENDS</small>
+      </div>
     </section>
 
-    <section class="page wishlist-page" id="wishlist" aria-labelledby="wishlist-title">
+    <!-- Page 11: Interactive Gift Wishlist (Cream) -->
+    <section class="page page-cream wishlist-page" id="wishlist" data-label="Wishlist" aria-labelledby="wishlist-title">
       <div class="page-number">11</div>
       <div class="section-heading">
         <p class="kicker" data-content="wishlistKicker">Just in case you were wondering</p>
         <h2 id="wishlist-title" data-content="wishlistTitle">If you feel like gifting me something...</h2>
+        <div class="short-rule" aria-hidden="true"></div>
         <p data-content="wishlistIntro">
           If you have no ideas, here are a few recommendations—and honestly, I'd deeply appreciate if you buy me any of these.
         </p>
@@ -308,6 +454,12 @@
         <button class="primary-button" type="button" id="wishlist-submit-btn">
           Lock In My Choice
         </button>
+        <a class="secondary-button whatsapp-button" id="wishlist-wa-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 1.5A6.5 6.5 0 0 0 2.5 11.4L1.5 14.5l3.2-.9A6.5 6.5 0 1 0 8 1.5Zm3.5 9.1c-.1.4-.8.7-1.1.8-.3 0-.6.1-1.9-.4a6.7 6.7 0 0 1-2.8-2.5c-.2-.3-.7-1-.7-1.8 0-.8.4-1.2.6-1.4.2-.2.4-.2.5-.2h.4c.1 0 .3 0 .4.3l.6 1.3c0 .1.1.2 0 .4l-.3.4c-.1.1-.2.2-.1.4.1.2.5.8 1.1 1.3.7.6 1.3.8 1.5.9.2.1.3 0 .4-.1l.4-.5c.1-.2.3-.1.5-.1l1.2.6c.2.1.3.1.3.2 0 .1 0 .4-.1.8Z" />
+          </svg>
+          Send on WhatsApp
+        </a>
         <button class="secondary-button" type="button" id="wishlist-copy-btn" hidden>
           Copy Selection
         </button>
@@ -316,13 +468,34 @@
     </section>
   </main>
 
-  <!-- Polaroid Zoom Modal -->
-  <div class="zoom-modal" id="zoom-modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <button class="zoom-close" type="button" aria-label="Close zoomed photo">&times;</button>
-    <div class="zoom-content">
-      <img class="zoom-img" src="" alt="Zoomed Photo" />
-      <div class="zoom-caption"></div>
+  <footer class="keepsake-footer">
+    <p>Made for Mridula — 2026 to 2027</p>
+  </footer>
+
+  <!-- Swipeable Gallery Lightbox -->
+  <div class="zoom-modal" id="zoom-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photo gallery viewer">
+    <button class="zoom-close" id="zoom-close" type="button" aria-label="Close photo viewer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+    <button class="zoom-nav zoom-prev" id="zoom-prev" type="button" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 5l-7 7 7 7" />
+      </svg>
+    </button>
+    <div class="zoom-content" id="zoom-content">
+      <img class="zoom-img" id="zoom-img" src="" alt="" />
+      <div class="zoom-meta">
+        <span class="zoom-caption" id="zoom-caption"></span>
+        <span class="zoom-counter" id="zoom-counter">1 / 22</span>
+      </div>
     </div>
+    <button class="zoom-nav zoom-next" id="zoom-next" type="button" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
   </div>
 
   <script src="./content.js"></script>
