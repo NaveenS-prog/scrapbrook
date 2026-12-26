@@ -1070,7 +1070,19 @@ a {
   overflow: hidden;
   border-radius: 2px;
   aspect-ratio: 3 / 4;
+  background: linear-gradient(110deg, #e7dfd0 8%, #f3ede1 18%, #e7dfd0 33%);
+  background-size: 200% 100%;
+  animation: cardShimmer 1.6s linear infinite;
+}
+
+.photo-frame.is-portrait,
+.photo-frame.is-landscape {
+  animation: none;
   background: #e9e2d2;
+}
+
+@keyframes cardShimmer {
+  to { background-position-x: -200%; }
 }
 
 .photo-frame.is-landscape {

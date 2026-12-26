@@ -296,7 +296,10 @@ function applyOrientation(img) {
 
 document.querySelectorAll("[data-image]").forEach((img) => {
   const key = img.dataset.image;
-  if (content[key]) img.src = content[key];
+  if (content[key] && img.getAttribute("src") !== content[key]) {
+    img.src = content[key];
+  }
+  img.loading = "eager";
   img.alt = img.closest("figure")?.querySelector("figcaption")?.textContent || "2026 memory photo";
 
   if (img.complete && img.naturalWidth) {
@@ -305,6 +308,30 @@ document.querySelectorAll("[data-image]").forEach((img) => {
     img.addEventListener("load", () => applyOrientation(img), { once: true });
   }
 });
+
+// Warm-decode every photo + wishlist image right after opener paints so scrolling is instant
+let imagesPreloaded = false;
+function warmAllImages() {
+  if (imagesPreloaded) return;
+  imagesPreloaded = true;
+  const urls = new Set();
+  document.querySelectorAll("[data-image]").forEach((img) => {
+    const key = img.dataset.image;
+    if (content[key]) urls.add(content[key]);
+  });
+  (content.wishlistItems || []).forEach((item) => {
+    if (item.image) urls.add(item.image);
+  });
+  urls.forEach((url) => {
+    const pre = new Image();
+    pre.decoding = "async";
+    pre.src = url;
+    if (typeof pre.decode === "function") {
+      pre.decode().catch(() => {});
+    }
+  });
+}
+window.addEventListener("load", () => setTimeout(warmAllImages, 150), { once: true });
 
 // Appreciation flip cards
 const appreciationCards = document.querySelector("[data-appreciation-cards]");
@@ -578,7 +605,7 @@ if (wishlistContainer && wishlistData.length) {
             ${
               item.image
                 ? `<div class="wishlist-media">
-                     <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
+                     <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="eager" decoding="async" />
                      <span class="wishlist-check" aria-hidden="true">✓</span>
                    </div>`
                 : `<span class="wishlist-check" aria-hidden="true">✓</span>`
