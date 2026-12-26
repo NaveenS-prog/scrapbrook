@@ -567,7 +567,7 @@ if (wishlistContainer && wishlistData.length) {
       const isRequired = Boolean(item.required);
       const badgeText = item.badge || (isRequired ? "Required" : "");
       return `
-        <div class="wishlist-item ${isRequired ? "is-required is-selected" : ""}" data-wishlist-id="${escapeHtml(item.id)}">
+        <article class="wishlist-item ${isRequired ? "is-required is-selected" : ""}" data-wishlist-id="${escapeHtml(item.id)}">
           <label class="wishlist-label">
             <input
               type="checkbox"
@@ -575,21 +575,39 @@ if (wishlistContainer && wishlistData.length) {
               value="${escapeHtml(item.id)}"
               ${isRequired ? 'checked data-required="true"' : ""}
             />
-            <span class="wishlist-check" aria-hidden="true">✓</span>
-            <span class="wishlist-body">
+            ${
+              item.image
+                ? `<div class="wishlist-media">
+                     <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
+                     <span class="wishlist-check" aria-hidden="true">✓</span>
+                   </div>`
+                : `<span class="wishlist-check" aria-hidden="true">✓</span>`
+            }
+            <div class="wishlist-body">
               <span class="wishlist-title-row">
                 <strong>${escapeHtml(item.title)}</strong>
                 ${badgeText ? `<span class="wishlist-badge ${isRequired ? "is-required" : ""}">${escapeHtml(badgeText)}</span>` : ""}
               </span>
               ${item.detail ? `<span class="wishlist-detail">${escapeHtml(item.detail)}</span>` : ""}
-            </span>
+            </div>
           </label>
           ${
-            item.link
-              ? `<a class="wishlist-link" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.linkLabel || "View link ↗")}</a>`
-              : ""
+            Array.isArray(item.links) && item.links.length
+              ? `<div class="wishlist-footer has-multi-links">
+                   ${item.links
+                     .map(
+                       (l) =>
+                         `<a class="wishlist-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label || "View ↗")}</a>`
+                     )
+                     .join("")}
+                 </div>`
+              : item.link
+                ? `<div class="wishlist-footer">
+                     <a class="wishlist-link" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.linkLabel || "View link ↗")}</a>
+                   </div>`
+                : ""
           }
-        </div>
+        </article>
       `;
     })
     .join("");
