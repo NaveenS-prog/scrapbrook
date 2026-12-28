@@ -285,22 +285,62 @@ document.querySelectorAll("[data-content]").forEach((node) => {
   if (content[key]) node.textContent = content[key];
 });
 
-// Dynamic images + Smart Portrait/Landscape Detection
-function applyOrientation(img) {
-  const frame = img.closest(".photo-frame");
-  if (!frame || !img.naturalWidth || !img.naturalHeight) return;
-  const isLandscape = img.naturalWidth > img.naturalHeight * 1.05;
+// Dynamic images + videos + Smart Portrait/Landscape Detection
+function isVideoSrc(src) {
+  return /\.(mp4|webm|mov)(\?.*)?$/i.test(String(src || ""));
+}
+
+function applyOrientationFromDims(el, w, h) {
+  const frame = el.closest(".photo-frame");
+  if (!frame || !w || !h) return;
+  const isLandscape = w > h * 1.05;
   frame.classList.toggle("is-landscape", isLandscape);
   frame.classList.toggle("is-portrait", !isLandscape);
 }
 
+function applyOrientation(img) {
+  applyOrientationFromDims(img, img.naturalWidth, img.naturalHeight);
+}
+
 document.querySelectorAll("[data-image]").forEach((img) => {
   const key = img.dataset.image;
-  if (content[key] && img.getAttribute("src") !== content[key]) {
-    img.src = content[key];
+  const src = content[key];
+  const caption = img.closest("figure")?.querySelector("figcaption")?.textContent || "2026 memory";
+
+  if (src && isVideoSrc(src)) {
+    const frame = img.closest(".photo-frame");
+    const video = document.createElement("video");
+    video.className = "card-video";
+    video.src = src;
+    if (content[`${key}Poster`]) video.poster = content[`${key}Poster`];
+    video.autoplay = true;
+    video.loop = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("aria-label", caption);
+    video.dataset.video = key;
+
+    img.replaceWith(video);
+
+    if (frame) {
+      frame.classList.add("is-video-frame");
+      if (content[`${key}Poster`]) {
+        frame.style.setProperty("--video-poster", `url("${content[`${key}Poster`]}")`);
+      }
+    }
+
+    video.play().catch(() => {});
+    return;
+  }
+
+  if (src && img.getAttribute("src") !== src) {
+    img.src = src;
   }
   img.loading = "eager";
-  img.alt = img.closest("figure")?.querySelector("figcaption")?.textContent || "2026 memory photo";
+  img.alt = caption;
 
   if (img.complete && img.naturalWidth) {
     applyOrientation(img);
@@ -315,12 +355,13 @@ function warmAllImages() {
   if (imagesPreloaded) return;
   imagesPreloaded = true;
   const urls = new Set();
-  document.querySelectorAll("[data-image]").forEach((img) => {
-    const key = img.dataset.image;
-    if (content[key]) urls.add(content[key]);
+  Object.entries(content).forEach(([k, v]) => {
+    if (typeof v === "string" && (k.includes("Photo") || k.includes("Poster")) && !isVideoSrc(v) && v.startsWith("./assets/")) {
+      urls.add(v);
+    }
   });
   (content.wishlistItems || []).forEach((item) => {
-    if (item.image) urls.add(item.image);
+    if (item.image && !isVideoSrc(item.image)) urls.add(item.image);
   });
   urls.forEach((url) => {
     const pre = new Image();
@@ -460,28 +501,61 @@ pages.forEach((page) => {
   activeChapterObserver.observe(page);
 });
 
-// ---------- Swipeable Gallery Lightbox ----------
+// ---------- Swipeable Gallery Lightbox (Photos + Videos) ----------
 const zoomModal = document.getElementById("zoom-modal");
 const zoomImg = document.getElementById("zoom-img");
+const zoomVideo = document.getElementById("zoom-video");
 const zoomCaption = document.getElementById("zoom-caption");
 const zoomCounter = document.getElementById("zoom-counter");
 const zoomClose = document.getElementById("zoom-close");
 const zoomPrev = document.getElementById("zoom-prev");
 const zoomNext = document.getElementById("zoom-next");
 
-const galleryImages = Array.from(document.querySelectorAll(".photo-card img"));
+const galleryItems = Array.from(document.querySelectorAll(".photo-card img, .photo-card video"));
 let currentGalleryIndex = 0;
+let resumeMusicAfterVideo = false;
+
+function stopLightboxVideo() {
+  if (!zoomVideo) return;
+  zoomVideo.pause();
+  zoomVideo.removeAttribute("src");
+  zoomVideo.removeAttribute("poster");
+  zoomVideo.load();
+  zoomVideo.hidden = true;
+  if (resumeMusicAfterVideo && bgMusic && bgMusic.paused) {
+    resumeMusicAfterVideo = false;
+    fadeAudioIn();
+  }
+}
 
 function showGalleryItem(index) {
-  if (!galleryImages.length || !zoomImg || !zoomCaption) return;
-  currentGalleryIndex = (index + galleryImages.length) % galleryImages.length;
-  const img = galleryImages[currentGalleryIndex];
-  const caption = img.closest("figure")?.querySelector("figcaption")?.textContent || "2026 Memory";
-  zoomImg.src = img.src;
-  zoomImg.alt = caption;
+  if (!galleryItems.length || !zoomImg || !zoomCaption) return;
+  currentGalleryIndex = (index + galleryItems.length) % galleryItems.length;
+  const media = galleryItems[currentGalleryIndex];
+  const caption = media.closest("figure")?.querySelector("figcaption")?.textContent || "2026 Memory";
+
+  if (media.tagName === "VIDEO" && zoomVideo) {
+    if (bgMusic && !bgMusic.paused) {
+      resumeMusicAfterVideo = true;
+      fadeAudioOut();
+    }
+    zoomImg.hidden = true;
+    zoomImg.src = "";
+    zoomVideo.hidden = false;
+    zoomVideo.src = media.currentSrc || media.src;
+    if (media.poster) zoomVideo.poster = media.poster;
+    zoomVideo.muted = false;
+    zoomVideo.play().catch(() => {});
+  } else {
+    stopLightboxVideo();
+    zoomImg.hidden = false;
+    zoomImg.src = media.src;
+    zoomImg.alt = caption;
+  }
+
   zoomCaption.textContent = caption;
   if (zoomCounter) {
-    zoomCounter.textContent = `${currentGalleryIndex + 1} / ${galleryImages.length}`;
+    zoomCounter.textContent = `${currentGalleryIndex + 1} / ${galleryItems.length}`;
   }
 }
 
@@ -494,12 +568,13 @@ function openLightbox(index) {
 
 function closeLightbox() {
   if (!zoomModal) return;
+  stopLightboxVideo();
   zoomModal.classList.remove("active");
   zoomModal.setAttribute("aria-hidden", "true");
 }
 
-galleryImages.forEach((img, index) => {
-  img.addEventListener("click", () => openLightbox(index));
+galleryItems.forEach((media, index) => {
+  media.addEventListener("click", () => openLightbox(index));
 });
 
 zoomClose?.addEventListener("click", closeLightbox);
