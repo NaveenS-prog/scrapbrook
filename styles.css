@@ -2052,12 +2052,12 @@ a {
 
   .pact-stamp {
     display: none;
-    position: relative;
-    right: auto;
-    bottom: auto;
-    margin: 10px auto 0;
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
     width: 82px;
     height: 82px;
+    z-index: 6;
   }
 
   .final-page.pact-sealed .pact-stamp {
@@ -2066,8 +2066,8 @@ a {
   }
 
   @keyframes stampPopMobile {
-    from { opacity: 0; transform: rotate(-18deg) scale(1.85); }
-    to { opacity: 0.92; transform: rotate(-10deg) scale(1); }
+    from { opacity: 0; transform: rotate(-18deg) scale(2.1); }
+    to { opacity: 0.92; transform: rotate(-12deg) scale(1); }
   }
 
   /* Page 11: Compact 2x3 Visual Gift Grid + Horizontal Compulsory Card (<= 1.15x even on small phones) */

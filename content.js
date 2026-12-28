@@ -12,7 +12,7 @@ window.scrapbookContent = {
     "Six months ago neither of us would've guessed how different life would look right now. Different cities, different routines, same chaotic friendship. Here's to everything we got through this year.",
   introPhotoOne: "./assets/photos/17.webp",
   introPhotoOneCaption: "Our favorite 2026 memory",
-  introPhotoTwo: "./assets/photos/22.webp",
+  introPhotoTwo: "./assets/photos/21.webp",
   introPhotoTwoCaption: "Another classic moment",
 
   ch1Title: "The Thick & Thin",
@@ -103,7 +103,7 @@ window.scrapbookContent = {
     "Thank you for never giving up on me, calling out my BS when I needed it, and choosing to stay my best friend forever. (Now don't let this go to your head.)",
   thanksPhoto: "./assets/photos/19.webp",
   thanksPhotoCaption: "Through thick and thin, always.",
-  thanksPhotoTwo: "./assets/photos/20.webp",
+  thanksPhotoTwo: "./assets/photos/23.webp",
   thanksPhotoTwoCaption: "My constant.",
 
   futureTitle: "Promises for 2027 & Beyond",
@@ -128,8 +128,8 @@ window.scrapbookContent = {
   finalTitle: "Happy New Year, Mridula!",
   finalMessage:
     "Thank you for 2026, for every laugh, every late-night talk, and for sticking by me through thick and thin. Seal our 2027 Best Friend Pact below!",
-  finalPhoto: "./assets/photos/21.webp",
-  finalPhotoTwo: "./assets/photos/22.webp",
+  finalPhoto: "./assets/photos/20.webp",
+  finalPhotoTwo: "./assets/photos/21.webp",
 
   wishlistKicker: "Just in case you were wondering",
   wishlistTitle: "If you feel like gifting me something...",
