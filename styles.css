@@ -1801,109 +1801,102 @@ a {
   }
 }
 
-/* Tablet */
+/* Tablet — Keep exact desktop editorial geometry */
 @media (max-width: 900px) {
-  .spread,
-  .semester-spread,
-  .semester-spread.is-reversed,
-  .final-page {
-    grid-template-columns: 1fr;
-  }
-
-  .semester-spread.is-reversed .page-copy { order: 0; }
-  .semester-spread.is-reversed .photo-grid-4 { order: 0; }
-
-  .photo-strip-4 {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .cd-info-label {
     display: none;
   }
 
-  .wishlist-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .pact-stamp {
-    right: 20px;
-    bottom: 18px;
-    width: 88px;
-    height: 88px;
+    right: 18px;
+    bottom: 16px;
+    width: 82px;
+    height: 82px;
   }
 }
 
-/* Mobile Optimization — Every page framed to fit 1.0x–1.2x phone viewport */
+/* Mobile — Full-size opener & vinyl player + exact computer side-by-side layout */
 @media (max-width: 640px) {
   body {
     background-attachment: scroll;
   }
 
   .scrapbook-shell {
-    width: calc(100% - 16px);
-    padding: 12px 0 28px;
+    width: calc(100% - 14px);
+    padding: 10px 0 36px;
   }
 
+  /* Hero opener fills phone screen boldly */
   .hero {
     min-height: 100svh;
-    padding: 18px 0 22px;
-    gap: 12px;
+    padding: 18px 0 26px;
+    gap: 14px;
   }
 
   .edition-mark {
-    font-size: 0.64rem;
+    font-size: 0.68rem;
     letter-spacing: 0.18em;
     gap: 10px;
   }
 
   .edition-mark::before,
   .edition-mark::after {
-    width: 22px;
+    width: 24px;
   }
 
   .cover-card {
-    min-height: 460px;
+    min-height: 500px;
     border-radius: 12px;
   }
 
   .folio-frame {
-    inset: 10px;
+    inset: 11px;
   }
 
   .envelope-letter {
-    width: calc(100% - 22px);
-    padding: 24px 16px;
+    width: calc(100% - 26px);
+    padding: 30px 20px;
   }
 
   .seal-emblem {
-    width: 84px;
-    height: 84px;
+    width: 98px;
+    height: 98px;
   }
 
   .envelope-front-actions {
-    margin-top: 222px;
+    margin-top: 252px;
     padding: 0 14px;
     text-align: center;
-    gap: 9px;
+    gap: 11px;
   }
 
   .seal-teaser {
-    font-size: 0.94rem;
+    font-size: 1.02rem;
   }
 
-  .primary-button,
-  .secondary-button {
-    width: 100%;
-    max-width: 290px;
-    min-height: 42px;
-    padding: 10px 18px;
-    font-size: 0.85rem;
+  #cover-title {
+    font-size: 2.1rem;
   }
 
+  .cover-subtitle {
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
+
+  .cover-actions .primary-button,
+  .open-env-btn {
+    min-height: 46px;
+    padding: 12px 24px;
+    font-size: 0.9rem;
+    width: auto;
+    max-width: 100%;
+  }
+
+  /* Pages keep EXACT same side-by-side desktop column layout, scaled cleanly */
   .page {
     margin-top: 18px;
-    padding: 18px 13px 18px;
-    border-radius: 12px;
+    padding: 20px 12px 20px;
+    border-radius: 10px;
   }
 
   .page::before {
@@ -1911,197 +1904,220 @@ a {
   }
 
   .page-number {
-    top: 12px;
-    right: 13px;
-    font-size: 0.82rem;
+    top: 10px;
+    right: 12px;
+    font-size: 0.72rem;
   }
 
   .kicker {
-    margin: 0 0 4px;
-    padding-right: 32px;
-    font-size: 0.61rem;
-    letter-spacing: 0.15em;
+    margin: 0 0 3px;
+    padding-right: 26px;
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
   }
 
   .page h2 {
-    font-size: 1.48rem;
+    font-size: 1.18rem;
     line-height: 1.08;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
+  }
+
+  .letter-eyebrow {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
   }
 
   .short-rule {
-    width: 30px;
-    margin-bottom: 10px;
-  }
-
-  .page p {
-    font-size: 0.84rem;
-    line-height: 1.48;
+    width: 24px;
+    height: 1px;
     margin-bottom: 8px;
   }
 
-  .thanks-page .drop-cap::first-letter {
-    font-size: 2.5rem;
-    padding: 2px 7px 0 0;
+  .page p {
+    font-size: 0.61rem;
+    line-height: 1.44;
+    margin-bottom: 6px;
   }
 
-  .spread,
-  .semester-spread,
+  .thanks-page .drop-cap::first-letter {
+    font-size: 1.95rem;
+    padding: 1px 5px 0 0;
+  }
+
+  /* Preserve exact desktop side-by-side splits */
+  .spread {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 11px;
+    align-items: center;
+  }
+
+  .semester-spread {
+    grid-template-columns: 1fr 1.18fr;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .semester-spread.is-reversed {
+    grid-template-columns: 1.18fr 1fr;
+  }
+
+  .semester-spread.is-reversed .page-copy {
+    order: 2;
+  }
+
+  .semester-spread.is-reversed .photo-grid-4 {
+    order: 1;
+  }
+
   .final-page {
-    gap: 13px;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 11px;
+    align-items: center;
   }
 
   .photo-stack {
-    gap: 9px;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
   }
 
-  .photo-stack .photo-frame {
-    aspect-ratio: 4 / 5;
+  .photo-grid-4 {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
   }
 
-  .photo-stack .photo-frame.is-landscape {
-    aspect-ratio: 4 / 3;
-  }
-
-  .photo-grid-4,
   .photo-strip-4 {
-    gap: 8px;
-  }
-
-  .photo-grid-4 .photo-frame,
-  .photo-strip-4 .photo-frame,
-  .photo-grid-4 .photo-frame.is-video-frame,
-  .photo-strip-4 .photo-frame.is-video-frame {
-    aspect-ratio: 1 / 1;
-  }
-
-  .photo-grid-4 .photo-frame.is-landscape,
-  .photo-strip-4 .photo-frame.is-landscape {
-    aspect-ratio: 4 / 3;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
   }
 
   .photo-card {
-    padding: 5px 5px 7px;
+    padding: 3px 3px 5px;
+    border-radius: 2px;
   }
 
   .photo-card figcaption {
     margin-top: auto;
-    padding-top: 5px;
-    font-size: 0.78rem;
-    line-height: 1.15;
+    padding-top: 3px;
+    font-size: 0.56rem;
+    line-height: 1.08;
   }
 
-  .page.is-visible .photo-card.rotate-left { transform: translateY(0) rotate(-1deg); }
-  .page.is-visible .photo-card.rotate-right { transform: translateY(0) rotate(1deg); }
+  .page.is-visible .photo-card.rotate-left { transform: translateY(0) rotate(-1.5deg); }
+  .page.is-visible .photo-card.rotate-right { transform: translateY(0) rotate(1.5deg); }
 
   .section-heading {
     margin-bottom: 11px;
   }
 
-  /* Page 06: 2x2 Flip Cards */
+  /* Page 06: 4 Flip Cards side-by-side (matching desktop) */
   .card-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
   }
 
   .flip-card,
   .flip-card-inner {
-    min-height: 192px;
+    min-height: 148px;
   }
 
   .flip-face {
-    padding: 13px 11px;
+    padding: 8px 6px;
+    border-radius: 6px;
   }
 
   .card-number {
-    font-size: 0.9rem;
+    font-size: 0.68rem;
   }
 
   .flip-front strong {
-    font-size: 1.16rem;
-    line-height: 1.12;
+    font-size: 0.78rem;
+    line-height: 1.1;
   }
 
   .flip-front small {
-    font-size: 0.6rem;
-    letter-spacing: 0.12em;
+    font-size: 0.44rem;
+    letter-spacing: 0.08em;
   }
 
   .flip-back {
-    font-size: 0.75rem;
-    line-height: 1.38;
+    font-size: 0.5rem;
+    line-height: 1.28;
     justify-content: flex-start;
   }
 
-  /* Page 07: Compact 2-Column Sticky Notes */
+  /* Page 07: Multi-column Sticky Notes (matching desktop) */
   .note-wall {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
   }
 
   .sticky-note {
-    padding: 12px 11px;
-    font-size: 0.94rem;
-    line-height: 1.28;
+    padding: 9px 7px;
+    font-size: 0.68rem;
+    line-height: 1.22;
   }
 
-  .sticky-note:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .page.is-visible .note-1,
-  .page.is-visible .note-3,
-  .page.is-visible .note-5 { transform: translateY(0) rotate(-0.5deg); }
-  .page.is-visible .note-2,
-  .page.is-visible .note-4 { transform: translateY(0) rotate(0.5deg); }
-
-  /* Page 09: Compact 3 Promise Cards */
+  /* Page 09: 3 Promise Cards side-by-side (matching desktop) */
   .future-grid {
-    grid-template-columns: 1fr;
-    gap: 9px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
   }
 
   .future-item {
-    padding: 12px 14px;
+    padding: 10px 8px;
+    border-radius: 6px;
   }
 
   .future-item h3 {
-    font-size: 1.2rem;
+    font-size: 0.9rem;
     margin-bottom: 4px;
   }
 
   .future-item p {
-    font-size: 0.82rem;
-    line-height: 1.42;
+    font-size: 0.56rem;
+    line-height: 1.32;
   }
 
-  /* Page 10: Pact */
+  /* Page 10: Pact & Stamp overlapping badge corner (exact desktop match) */
   .pact-actions {
     flex-direction: column;
-    align-items: stretch;
-    margin-top: 12px;
-    gap: 8px;
+    align-items: flex-start;
+    margin-top: 8px;
+    gap: 6px;
   }
 
   .pact-actions .primary-button {
-    max-width: none;
+    min-height: 30px;
+    padding: 6px 14px;
+    font-size: 0.64rem;
+    width: auto;
   }
 
   .pact-badge {
-    justify-content: center;
-    font-size: 0.76rem;
-    padding: 7px 12px;
+    padding: 4px 9px;
+    font-size: 0.52rem;
+    gap: 4px;
+  }
+
+  .pact-badge svg {
+    width: 10px;
+    height: 10px;
   }
 
   .pact-stamp {
     display: none;
     position: absolute;
-    right: 12px;
-    bottom: 10px;
-    width: 82px;
-    height: 82px;
+    right: 10px;
+    bottom: 8px;
+    width: 64px;
+    height: 64px;
     z-index: 6;
+    box-shadow: inset 0 0 0 3px rgba(13, 20, 39, 0.95), inset 0 0 0 4px rgba(230, 184, 92, 0.55);
   }
+
+  .pact-stamp span { font-size: 0.42rem; }
+  .pact-stamp strong { font-size: 1rem; }
+  .pact-stamp small { font-size: 0.36rem; }
 
   .final-page.pact-sealed .pact-stamp {
     display: flex;
@@ -2113,143 +2129,153 @@ a {
     to { opacity: 0.92; transform: rotate(-12deg) scale(1); }
   }
 
-  /* Page 11: Compact 2x3 Visual Gift Grid + Horizontal Compulsory Card (<= 1.15x even on small phones) */
-  .wishlist-page .section-heading {
-    margin-bottom: 8px;
-  }
-
+  /* Page 11: Exact 3x2 Gift Grid + full-width bottom compulsory card */
   .wishlist-list {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
   }
 
   .wishlist-item {
-    border-radius: 9px;
+    border-radius: 7px;
   }
 
   .wishlist-media {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
   }
 
   .wishlist-check {
-    top: 6px;
-    right: 6px;
-    width: 22px;
-    height: 22px;
-    font-size: 0.7rem;
+    top: 5px;
+    right: 5px;
+    width: 18px;
+    height: 18px;
+    font-size: 0.6rem;
     border-width: 1.2px;
   }
 
   .wishlist-body {
-    padding: 6px 8px 5px;
+    padding: 6px 6px 5px;
     gap: 2px;
   }
 
   .wishlist-title-row {
-    gap: 5px;
-  }
-
-  .wishlist-title-row strong {
-    font-size: 0.94rem;
-    line-height: 1.12;
-  }
-
-  .wishlist-detail {
-    font-size: 0.67rem;
-    line-height: 1.28;
-  }
-
-  .wishlist-badge {
-    padding: 2px 7px;
-    font-size: 0.55rem;
-  }
-
-  .wishlist-footer {
-    padding: 0 7px 7px;
-  }
-
-  .wishlist-footer.has-multi-links {
     gap: 4px;
   }
 
+  .wishlist-title-row strong {
+    font-size: 0.72rem;
+    line-height: 1.1;
+  }
+
+  .wishlist-detail {
+    font-size: 0.5rem;
+    line-height: 1.24;
+  }
+
+  .wishlist-badge {
+    padding: 1px 5px;
+    font-size: 0.44rem;
+  }
+
+  .wishlist-footer {
+    padding: 0 5px 6px;
+  }
+
+  .wishlist-footer.has-multi-links {
+    flex-direction: column;
+    gap: 3px;
+  }
+
   .wishlist-link {
-    padding: 5px 6px;
-    font-size: 0.62rem;
-    line-height: 1.15;
-    white-space: nowrap;
+    padding: 4px 5px;
+    font-size: 0.48rem;
+    line-height: 1.1;
   }
 
   .wishlist-footer.has-multi-links .wishlist-link {
-    padding: 5px 4px;
-    font-size: 0.6rem;
+    padding: 3px 4px;
+    font-size: 0.46rem;
   }
 
   .wishlist-item.is-required .wishlist-label {
-    grid-template-columns: 96px 1fr;
-    align-items: stretch;
+    grid-template-columns: 108px 1fr;
+    align-items: center;
   }
 
   .wishlist-item.is-required .wishlist-media {
-    min-height: 76px;
+    min-height: 82px;
     height: 100%;
-    aspect-ratio: auto;
+    aspect-ratio: 4 / 3;
   }
 
   .wishlist-item.is-required .wishlist-body {
-    padding: 8px 10px;
-    justify-content: center;
+    padding: 10px 12px;
   }
 
   .wishlist-item.is-required .wishlist-title-row strong {
-    font-size: 1.05rem;
-    line-height: 1.15;
+    font-size: 1rem;
   }
 
   .wishlist-item.is-required .wishlist-detail {
-    font-size: 0.72rem;
+    font-size: 0.66rem;
   }
 
   .wishlist-note {
     margin-top: 6px;
     min-height: 0;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
   }
 
   .wishlist-actions {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
     margin-top: 8px;
     gap: 7px;
   }
 
   .wishlist-actions .primary-button,
   .wishlist-actions .secondary-button {
+    min-height: 36px;
+    padding: 8px 14px;
+    font-size: 0.72rem;
+    width: auto;
     max-width: none;
   }
 
   .wishlist-summary {
     margin-top: 10px;
     padding: 10px 12px;
-    font-size: 0.78rem;
+    font-size: 0.74rem;
   }
 
+  /* Bold, crisp, easy-to-tap bottom-left counter & bottom-right revolving CD */
   .chapter-rail {
-    left: 12px;
-    bottom: calc(16px + env(safe-area-inset-bottom));
+    left: 14px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .chapter-counter {
+    padding: 7px 12px;
+    font-size: 0.72rem;
   }
 
   .cd-player-widget {
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
   }
 
   .cd-btn {
-    width: 52px;
-    height: 52px;
+    width: 60px;
+    height: 60px;
+  }
+
+  .cd-spindle {
+    width: 22px;
+    height: 22px;
   }
 
   .keepsake-footer {
-    padding: 4px 16px calc(82px + env(safe-area-inset-bottom));
+    padding: 6px 16px calc(92px + env(safe-area-inset-bottom));
     font-size: 0.86rem;
   }
 
@@ -2264,25 +2290,25 @@ a {
 
   .zoom-img,
   .zoom-video {
-    max-height: 60svh;
+    max-height: 62svh;
   }
 
   .zoom-close {
-    top: 12px;
-    right: 12px;
-    width: 42px;
-    height: 42px;
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
   }
 
   .zoom-prev,
   .zoom-next {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     top: auto;
     bottom: calc(18px + env(safe-area-inset-bottom));
     transform: none;
   }
 
-  .zoom-prev { left: calc(50% - 56px); }
-  .zoom-next { right: calc(50% - 56px); }
+  .zoom-prev { left: calc(50% - 58px); }
+  .zoom-next { right: calc(50% - 58px); }
 }
