@@ -1,4 +1,9 @@
 const content = window.scrapbookContent || {};
+const ASSET_V = "20261230";
+const withAssetVersion = (url) => {
+  if (!url || !String(url).startsWith("./assets/")) return url;
+  return String(url).includes("?") ? url : `${url}?v=${ASSET_V}`;
+};
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function escapeHtml(value) {
@@ -304,7 +309,8 @@ function applyOrientation(img) {
 
 document.querySelectorAll("[data-image]").forEach((img) => {
   const key = img.dataset.image;
-  const src = content[key];
+  const src = withAssetVersion(content[key]);
+  const poster = withAssetVersion(content[`${key}Poster`]);
   const caption = img.closest("figure")?.querySelector("figcaption")?.textContent || "2026 memory";
 
   if (src && isVideoSrc(src)) {
@@ -312,7 +318,7 @@ document.querySelectorAll("[data-image]").forEach((img) => {
     const video = document.createElement("video");
     video.className = "card-video";
     video.src = src;
-    if (content[`${key}Poster`]) video.poster = content[`${key}Poster`];
+    if (poster) video.poster = poster;
     video.autoplay = true;
     video.loop = true;
     video.muted = true;
@@ -327,8 +333,8 @@ document.querySelectorAll("[data-image]").forEach((img) => {
 
     if (frame) {
       frame.classList.add("is-video-frame");
-      if (content[`${key}Poster`]) {
-        frame.style.setProperty("--video-poster", `url("${content[`${key}Poster`]}")`);
+      if (poster) {
+        frame.style.setProperty("--video-poster", `url("${poster}")`);
       }
     }
 
@@ -357,11 +363,11 @@ function warmAllImages() {
   const urls = new Set();
   Object.entries(content).forEach(([k, v]) => {
     if (typeof v === "string" && (k.includes("Photo") || k.includes("Poster")) && !isVideoSrc(v) && v.startsWith("./assets/")) {
-      urls.add(v);
+      urls.add(withAssetVersion(v));
     }
   });
   (content.wishlistItems || []).forEach((item) => {
-    if (item.image && !isVideoSrc(item.image)) urls.add(item.image);
+    if (item.image && !isVideoSrc(item.image)) urls.add(withAssetVersion(item.image));
   });
   urls.forEach((url) => {
     const pre = new Image();
@@ -680,7 +686,7 @@ if (wishlistContainer && wishlistData.length) {
             ${
               item.image
                 ? `<div class="wishlist-media">
-                     <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="eager" decoding="async" />
+                     <img src="${escapeHtml(withAssetVersion(item.image))}" alt="${escapeHtml(item.title)}" loading="eager" decoding="async" />
                      <span class="wishlist-check" aria-hidden="true">✓</span>
                    </div>`
                 : `<span class="wishlist-check" aria-hidden="true">✓</span>`
