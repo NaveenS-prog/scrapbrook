@@ -632,10 +632,7 @@ pactButton?.addEventListener("click", (event) => {
   launchSparklers(rect.left + rect.width / 2, rect.top, 88);
 
   if (finalPage && !finalPage.classList.contains("pact-sealed")) {
-    const stampLabel = new Date().toLocaleDateString("en-IN", {
-      month: "short",
-      year: "numeric",
-    }).toUpperCase();
+    const stampLabel = "JAN 2027";
     finalPage.classList.add("pact-sealed");
     if (pactStampDate) pactStampDate.textContent = stampLabel;
     if (pactBadgeText) pactBadgeText.textContent = `2027 Best Friends Pact • Sealed ${stampLabel}`;

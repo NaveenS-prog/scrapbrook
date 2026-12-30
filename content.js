@@ -103,10 +103,10 @@ window.scrapbookContent = {
   thanksTextOne:
     "Jokes aside, thank you for being my anchor through all of 2026. Whenever life got chaotic, heavy, or overwhelming, knowing you were just one call away made everything easier to carry.",
   thanksTextTwo:
-    "Thank you for never giving up on me, calling out my BS when I needed it, and choosing to stay my best friend forever. (Now don't let this go to your head.)",
-  thanksPhoto: "./assets/photos/16.webp",
+    "Thank you for never giving up on me, calling out my BS when I needed it, and choosing to stay my best sister forever.\n\nYou are truly my Nila forever — even if I get a girlfriend, you will always be my Nila.",
+  thanksPhoto: "./assets/photos/25.webp",
   thanksPhotoCaption: "Through thick and thin, always.",
-  thanksPhotoTwo: "./assets/photos/19.webp",
+  thanksPhotoTwo: "./assets/photos/11.webp",
   thanksPhotoTwoCaption: "My constant.",
 
   futureTitle: "Promises for 2027 & Beyond",
@@ -130,9 +130,10 @@ window.scrapbookContent = {
   finalEyebrow: "Here's to 2027 & forever...",
   finalTitle: "Happy New Year, Mridula!",
   finalMessage:
-    "Thank you for 2026, for every laugh, every late-night talk, and for sticking by me through thick and thin. Seal our 2027 Best Friend Pact below!",
-  finalPhoto: "./assets/photos/16.webp",
-  finalPhotoTwo: "./assets/photos/17.webp",
+    "2026 might not have been the best year for us (but I know what you did 😏)—still, it showed how real our friendship actually is. More than anything, you're an elder sister to me. I might not say it often, but that's the truth.\n\nAs we step into 2027, this year belongs to us, bitch. Nobody can stop us—our bond is only going to get stronger from here, and I really hope we get to meet plenty of times this year. Happy New Year, bitch.",
+  finalPhoto: "./assets/photos/5.webp",
+  finalPhotoTwo: "./assets/videos/vid2.mp4",
+  finalPhotoTwoPoster: "./assets/videos/vid2-poster.webp",
 
   wishlistKicker: "Just in case you were wondering",
   wishlistTitle: "If you feel like gifting me something...",
