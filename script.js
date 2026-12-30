@@ -744,11 +744,33 @@ function getSelectedWishlistItems() {
   return wishlistData.filter((item) => item.required || checkedIds.has(item.id));
 }
 
-wishlistSubmitBtn?.addEventListener("click", (event) => {
+function buildWishlistShareText() {
   const selected = getSelectedWishlistItems();
   const names = selected.map((item) => item.title);
-  const optionalCount = selected.filter((item) => !item.required).length;
-  const shareText = `My 2027 gift pick(s) for you:\n- ${names.join("\n- ")}`;
+  return {
+    selected,
+    names,
+    optionalCount: selected.filter((item) => !item.required).length,
+    shareText: `My 2027 gift pick(s) for you:\n- ${names.join("\n- ")}`,
+  };
+}
+
+function syncWishlistShareLinks() {
+  const { shareText } = buildWishlistShareText();
+  if (wishlistWaBtn) {
+    wishlistWaBtn.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+  }
+  if (wishlistCopyBtn) {
+    wishlistCopyBtn.dataset.summary = shareText;
+  }
+}
+
+wishlistContainer?.addEventListener("change", syncWishlistShareLinks);
+wishlistWaBtn?.addEventListener("click", syncWishlistShareLinks);
+syncWishlistShareLinks();
+
+wishlistSubmitBtn?.addEventListener("click", (event) => {
+  const { names, optionalCount, shareText } = buildWishlistShareText();
 
   const rect = event.currentTarget.getBoundingClientRect();
   launchSparklers(rect.left + rect.width / 2, rect.top, 64);

@@ -55,7 +55,7 @@ window.scrapbookContent = {
 
   ch4Title: "Still Choosing Us",
   ch4Text:
-    "Looking back at the end of 2026, the best part wasn't any single day—it was knowing that through everything, you're still my person.",
+    "You've always had my back right from the start—even before I was smart enough to notice it—and I don't think I'll ever stop being grateful for that. You already know the one thing I've always feared the most is that nobody would truly choose me. Every single time my brain tries to convince me of that, you prove it wrong.\n\nEven when everything feels like it's going against me, even after all the shit you've had to deal with just because of me, and even with all the constant reassurance I need—you still show up and choose me every single time. Honestly, I don't think I could ever repay you for that in a lifetime. I was so wrong thinking I had no one in my corner. I have you, and knowing you'll always choose me is something I'll never take for granted. I'm genuinely grateful to have you in my life—and I really hope I get to keep you in it till I die.",
   ch4PhotoOne: "./assets/videos/vid3.mp4",
   ch4PhotoOnePoster: "./assets/videos/vid3-poster.webp",
   ch4PhotoOneCaption: "One for the books",
