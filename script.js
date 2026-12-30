@@ -758,7 +758,7 @@ function buildWishlistShareText() {
 function syncWishlistShareLinks() {
   const { shareText } = buildWishlistShareText();
   if (wishlistWaBtn) {
-    wishlistWaBtn.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+    wishlistWaBtn.href = `https://wa.me/916379620132?text=${encodeURIComponent(shareText)}`;
   }
   if (wishlistCopyBtn) {
     wishlistCopyBtn.dataset.summary = shareText;
@@ -784,7 +784,7 @@ wishlistSubmitBtn?.addEventListener("click", (event) => {
   }
   if (wishlistWaBtn) {
     wishlistWaBtn.hidden = false;
-    wishlistWaBtn.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+    wishlistWaBtn.href = `https://wa.me/916379620132?text=${encodeURIComponent(shareText)}`;
   }
   if (wishlistCopyBtn) {
     wishlistCopyBtn.hidden = false;
