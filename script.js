@@ -600,11 +600,13 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") showGalleryItem(currentGalleryIndex + 1);
 });
 
-// Touch swipe support on mobile
+// Touch swipe support on mobile (ignore swipes on video scrubber controls)
 let touchStartX = 0;
+let touchOnVideo = false;
 zoomModal?.addEventListener(
   "touchstart",
   (event) => {
+    touchOnVideo = event.target === zoomVideo || Boolean(event.target?.closest?.("video"));
     touchStartX = event.changedTouches[0]?.screenX || 0;
   },
   { passive: true }
@@ -612,6 +614,7 @@ zoomModal?.addEventListener(
 zoomModal?.addEventListener(
   "touchend",
   (event) => {
+    if (touchOnVideo) return;
     const endX = event.changedTouches[0]?.screenX || 0;
     const delta = endX - touchStartX;
     if (Math.abs(delta) > 48) {

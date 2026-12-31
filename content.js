@@ -166,7 +166,7 @@ window.scrapbookContent = {
       title: "A Matching Bracelet for Us",
       detail: "One for you, one for me — maybe from Miso by Sonia.",
       image: "./assets/images/gift-bracelet.webp",
-      link: "https://misobysonia.com/collections/bracelets",
+      link: "https://misobysonia.com/collections/bracelet",
       linkLabel: "Browse Miso by Sonia ↗",
     },
     {
