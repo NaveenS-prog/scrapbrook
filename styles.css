@@ -1134,6 +1134,10 @@ a {
   transition: transform 0.65s var(--ease-luxury);
 }
 
+.photo-card figcaption:empty {
+  display: none;
+}
+
 .photo-card figcaption {
   margin-top: auto;
   padding-top: 10px;
@@ -1999,7 +2003,11 @@ a {
     border-radius: 2px;
   }
 
-  .photo-card figcaption {
+  .photo-card figcaption:empty {
+  display: none;
+}
+
+.photo-card figcaption {
     margin-top: auto;
     padding-top: 3px;
     font-size: 0.56rem;
@@ -2049,10 +2057,10 @@ a {
     justify-content: flex-start;
   }
 
-  /* Page 07: Multi-column Sticky Notes (matching desktop) */
+  /* Page 07: Balanced 2x2 Sticky Notes */
   .note-wall {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
   }
 
   .sticky-note {

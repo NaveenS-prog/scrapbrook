@@ -32,13 +32,13 @@ window.scrapbookContent = {
   ch2Text:
     "1,354.5 miles apart, yet you're still the closest person to me.\n\nI guess what I miss most is the little things — seeing you every day, talking endlessly about the stupidest things, and simply being able to see you without planning a call beforehand. We've had our little fights and disagreements too, but whenever we get time to talk, it's still the same old us. The same conversations, the same laughter, the same comfort. And honestly, I wouldn't trade that for anything.\n\nAnd despite your already chaotic schedule, you still make time for me, sometimes even setting aside time just so we can talk. And whenever my mind starts spiralling in the middle of the night, you're still there with your reassurance. I don't think you realise how much those little things mean to me.",
   ch2PhotoOne: "./assets/photos/7.webp",
-  ch2PhotoOneCaption: "Long-distance updates",
+  ch2PhotoOneCaption: "",
   ch2PhotoTwo: "./assets/photos/18.webp",
   ch2PhotoTwoCaption: "Reunion energy",
   ch2PhotoThree: "./assets/photos/27.webp",
   ch2PhotoThreeCaption: "No distance changes us",
   ch2PhotoFour: "./assets/photos/21.webp",
-  ch2PhotoFourCaption: "Back together again",
+  ch2PhotoFourCaption: "",
 
   ch3Title: "Unfiltered Chaos",
   ch3Text:
@@ -46,9 +46,9 @@ window.scrapbookContent = {
   ch3PhotoOne: "./assets/photos/4.webp",
   ch3PhotoOneCaption: "Zero filter",
   ch3PhotoTwo: "./assets/photos/15.webp",
-  ch3PhotoTwoCaption: "Why are we like this",
+  ch3PhotoTwoCaption: "",
   ch3PhotoThree: "./assets/photos/24.webp",
-  ch3PhotoThreeCaption: "Peak sibling nonsense",
+  ch3PhotoThreeCaption: "",
   ch3PhotoFour: "./assets/videos/vid4.mp4",
   ch3PhotoFourPoster: "./assets/videos/vid4-poster.webp",
   ch3PhotoFourCaption: "Silly candid picture",
@@ -60,7 +60,7 @@ window.scrapbookContent = {
   ch4PhotoOnePoster: "./assets/videos/vid3-poster.webp",
   ch4PhotoOneCaption: "One for the books",
   ch4PhotoTwo: "./assets/photos/8.webp",
-  ch4PhotoTwoCaption: "Small wins together",
+  ch4PhotoTwoCaption: "",
   ch4PhotoThree: "./assets/photos/20.webp",
   ch4PhotoThreeCaption: "Favorite hangout",
   ch4PhotoFour: "./assets/photos/28.webp",
@@ -72,31 +72,30 @@ window.scrapbookContent = {
   appreciationCards: [
     {
       front: "Through Thick & Thin",
-      back: "2026 threw a lot at us, and you never once flinched. Knowing you're in my corner no matter how messy things get means more than I can put into words.",
+      back: "Yeah, like I said before—you were always there. On the happiest days, and most importantly on my shitty days too. It never mattered what time it was or what you were going through yourself.",
     },
     {
       front: "Still Choosing Me",
-      back: "With new friends, new cities, and busy lives, you still chose me as your bestest best friend. I don't take that for granted—not for a second.",
+      back: "Even when the whole world is against me, you still choose me. I can't repay you no matter what I do—thank you for that.",
     },
     {
       front: "The Secret Vault",
-      back: "You know all my worst phases, dumbest decisions, and overthinking spirals—and you still stick around (and haven't leaked them to our parents).",
+      back: "We both know each other's secrets that nobody else should ever know—and I'm genuinely so happy that you're comfortable enough to share all of that with me.",
     },
     {
       front: "Forever My Constant",
-      back: "Years will change and we'll both grow into completely different chapters, but you're the one constant I'm taking into 2027 and every year after.",
+      back: "No matter what happens in my life—whether it's the best news ever or the worst day I've had—you're always the first person I come to. That's never going to change. Years will pass and life will keep moving, but you'll always be my number one.",
     },
   ],
 
-  funnyTitle: "Certified 2026 Best-Friend Chaos",
+  funnyTitle: "Some Habits You Have That I Really Love",
   funnyIntro:
-    "The official end-of-year record of your most dramatic, irritating, and lovable habits.",
+    "The little things you probably don't even realise you do.",
   funnyNotes: [
-    "Claiming you have 'nothing to wear' in front of a wardrobe that is literally overflowing.",
-    "Always saying 'I'm 5 minutes away' when you are, in fact, still in bed.",
-    "Roasting me relentlessly for 20 minutes straight and then acting like the sweetest sister alive.",
-    "Acting like you're the favorite child just because you call Mom every single day.",
-    "Treating my hoodies like your personal wardrobe and 'forgetting' to ever return them.",
+    "Always hiding behind me whenever a dog comes—even when there are ten other people right there in the group.",
+    "Always leaning on my shoulder.",
+    "Roasting me to the core with all my insecurities (idk why, but I kinda like it when you do nowadays).",
+    "That \"sollu bro\" every single time you pick up my call.",
   ],
 
   thanksTitle: "The Real Thank You",

@@ -287,7 +287,9 @@ document.addEventListener("DOMContentLoaded", () => {
 // ---------- Hydrate Content ----------
 document.querySelectorAll("[data-content]").forEach((node) => {
   const key = node.dataset.content;
-  if (content[key]) node.textContent = content[key];
+  if (Object.prototype.hasOwnProperty.call(content, key)) {
+    node.textContent = content[key];
+  }
 });
 
 // Dynamic images + videos + Smart Portrait/Landscape Detection
